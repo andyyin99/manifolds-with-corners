@@ -65,6 +65,10 @@ To use the development checkout, the path should point to `ManifoldsWithCorners/
 inside your checkout. To switch back to the installed release, start a fresh
 kernel and run only ``Needs["ManifoldsWithCorners`"]``.
 
+> If you build the paclet, run [Build/BuildPaclet.wls](Build/BuildPaclet.wls)
+> in a **separate kernel** because it calls `Exit`. The script also deletes
+> `build/staging/` and everything in it.
+
 ## Documentation
 
 Run this command in Mathematica to open the package guide.
