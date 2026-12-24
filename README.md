@@ -1,9 +1,8 @@
 # ManifoldsWithCorners
 
-A Wolfram paclet for analysis on manifolds with corners.
+A Wolfram paclet for analysis on manifolds with corners. Handles polyhomogeneous index sets, lifting matrices, pullbacks & pushforwards, and more.
 
-The package is under active development. The API and internal data
-representations may change.
+The package is under active development and may change drastically over time!
 
 ## Getting started
 
@@ -29,8 +28,7 @@ each session.
 Needs["ManifoldsWithCorners`"]
 ```
 
-The installation persists across sessions. Try the [quick example](#quick-example)
-below or run [BasicUsage.wl](Examples/BasicUsage.wl) for a few simple checks.
+The installation persists across sessions. Run [BasicUsage.wl](Examples/BasicUsage.wl) for a few simple checks.
 
 For a worked example of an application of ManifoldsWithCorners, download [CompositionBCalculus.nb](Examples/CompositionBCalculus.nb).
 Open the notebook in a fresh kernel and choose **Evaluation → Evaluate Notebook**.
