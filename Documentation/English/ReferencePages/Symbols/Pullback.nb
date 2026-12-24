@@ -1,0 +1,131 @@
+(* Content-type: application/vnd.wolfram.mathematica *)
+
+Notebook[{
+
+Cell[CellGroupData[{
+Cell["Pullback", "ObjectName",
+ CellID->17000001],
+
+Cell[TextData[{Cell["   ", "ModInfo"], Cell[BoxData[RowBox[{"Pullback", "[", "fam", ",", "lm", "]"}]], "InlineFormula"], " \[LineSeparator]pulls an IndexFamily back along a LiftingMatrix."}], "Usage",
+ CellID->17000002],
+
+Cell["The family must have the same total face count and defined face set as the target geometry of lm. A mismatch emits a message and returns $Failed.", "Notes",
+ CellID->17000003],
+
+Cell["Each defined face must have a valid IndexSet, even if all its matrix coefficients are zero. Use IndexSet[{}] for vanishing to infinite order. If a defined face has missing or invalid data, Pullback reports the affected labels and returns $Failed.", "Notes",
+ CellID->17000023],
+
+Cell["For each source face, positive matrix entries multiply the corresponding target exponents; the resulting IndexSets are added by pairwise sums. Logarithmic orders add under these sums.", "Notes",
+ CellID->17000004],
+
+Cell["The result is an IndexFamily on the source geometry. Density or Jacobian corrections must be supplied separately when required.", "Notes",
+ CellID->17000005]
+}, Open]],
+
+Cell[CellGroupData[{
+Cell["See Also", "SeeAlsoSection",
+ CellID->17000006],
+
+Cell[TextData[{
+ Cell[BoxData[ButtonBox["IndexFamily", BaseStyle->"Link", ButtonData:>"paclet:ManifoldsWithCorners/ref/IndexFamily"]], "InlineSeeAlsoFunction"],
+ StyleBox[" \[FilledVerySmallSquare] ", "InlineSeparator"],
+ Cell[BoxData[ButtonBox["LiftingMatrix", BaseStyle->"Link", ButtonData:>"paclet:ManifoldsWithCorners/ref/LiftingMatrix"]], "InlineSeeAlsoFunction"],
+ StyleBox[" \[FilledVerySmallSquare] ", "InlineSeparator"],
+ Cell[BoxData[ButtonBox["Pushforward", BaseStyle->"Link", ButtonData:>"paclet:ManifoldsWithCorners/ref/Pushforward"]], "InlineSeeAlsoFunction"]
+}], "SeeAlso",
+ CellID->17000007]
+}, Open]],
+
+Cell[CellGroupData[{
+Cell["Related Guides", "MoreAboutSection",
+ CellID->17000008],
+
+Cell[TextData[
+ ButtonBox["ManifoldsWithCorners", BaseStyle->"Link", ButtonData:>"paclet:ManifoldsWithCorners/guide/ManifoldsWithCorners"]], "MoreAbout",
+ CellID->17000009]
+}, Open]],
+
+Cell[CellGroupData[{
+Cell["Examples Initialization", "ExamplesInitializationSection",
+ CellID->17000010],
+
+Cell[BoxData[RowBox[{"Needs", "[", "\"ManifoldsWithCorners`\"", "]"}]], "ExampleInitialization",
+ CellID->17000011]
+}, Open]],
+
+Cell[CellGroupData[{
+Cell["Basic Examples", "PrimaryExamplesSection",
+ CellID->17000012],
+
+Cell["Pull an exponent 3 back through a one-face map of exponent 2:", "ExampleText",
+ CellID->17000013],
+
+Cell[BoxData[
+ RowBox[{
+  RowBox[{"lm", "=",
+   RowBox[{"LiftingMatrix", "[",
+    RowBox[{
+     RowBox[{"SparseArray", "[",
+      RowBox[{
+       RowBox[{"{",
+        RowBox[{
+         RowBox[{"{",
+          RowBox[{"1", ",", "1"}], "}"}], "\[Rule]", "2"}], "}"}], ",",
+       RowBox[{"{",
+        RowBox[{"1", ",", "1"}], "}"}], ",",
+       RowBox[{"Missing", "[", "]"}]}], "]"}], ",",
+     RowBox[{"{", "1", "}"}], ",",
+     RowBox[{"{", "1", "}"}], ",", "1", ",", "1"}], "]"}]}], ";",
+  RowBox[{"fam", "=",
+   RowBox[{"CreateIndexFamily", "[",
+    RowBox[{"1", ",",
+     RowBox[{"{", "1", "}"}], ",",
+     RowBox[{"{",
+      RowBox[{"CreateIndexSet", "[",
+       RowBox[{"{",
+        RowBox[{"{",
+         RowBox[{"3", ",", "1"}], "}"}], "}"}], "]"}], "}"}]}], "]"}]}], ";",
+  RowBox[{"List", "@@@",
+   RowBox[{"IndexSetElements", "[",
+    RowBox[{"IndexFamilyValue", "[",
+     RowBox[{
+      RowBox[{"Pullback", "[",
+       RowBox[{"fam", ",", "lm"}], "]"}], ",", "1"}], "]"}],
+    "]"}]}]}]], "Input",
+ CellID->17000014, CellTags->"DocumentationTest"],
+
+Cell[BoxData[RowBox[{"{", "{", "6", ",", "1", "}", "}"}]], "Output",
+ CellID->17000015]
+}, Open]],
+
+Cell[CellGroupData[{
+Cell["Metadata", "MetadataSection",
+ CellID->17000016],
+
+Cell[TextData[{"New in: ", Cell["0.1.0", "HistoryData", CellTags->"New"], " | Modified in: ", Cell[" ", "HistoryData", CellTags->"Modified"], " | Obsolete in: ", Cell[" ", "HistoryData", CellTags->"Obsolete"]}], "History",
+ CellID->17000017],
+
+Cell[CellGroupData[{
+Cell["Categorization", "CategorizationSection",
+ CellID->17000018],
+
+Cell["Symbol", "Categorization",
+ CellID->17000019, CellLabel->"Entity Type"],
+
+Cell["ManifoldsWithCorners", "Categorization",
+ CellID->17000020, CellLabel->"Paclet Name"],
+
+Cell["ManifoldsWithCorners`", "Categorization",
+ CellID->17000021, CellLabel->"Context"],
+
+Cell["ManifoldsWithCorners/ref/Pullback", "Categorization",
+ CellID->17000022, CellLabel->"URI"]
+}, Closed]]
+}, Open]]
+
+},
+WindowSize->{760, 820},
+TaggingRules-><|"Paclet" -> "ManifoldsWithCorners"|>,
+CellContext->"Global`",
+StyleDefinitions->FrontEnd`FileName[{"Wolfram"}, "FunctionPageStylesExt.nb", CharacterEncoding -> "UTF-8"]
+]

@@ -1,0 +1,94 @@
+(* Content-type: application/vnd.wolfram.mathematica *)
+
+Notebook[{
+
+Cell[CellGroupData[{
+Cell["IndexQ", "ObjectName",
+ CellID->6000001],
+
+Cell[TextData[{Cell["   ", "ModInfo"], Cell[BoxData[RowBox[{"IndexQ", "[", "expr", "]"}]], "InlineFormula"], " \[LineSeparator]tests whether expr is a valid Index object."}], "Usage",
+ CellID->6000002],
+
+Cell["An integer logarithmic order is valid exactly when it is nonnegative. Noninteger orders, including symbolic expressions, are accepted by the current predicate.", "Notes",
+ CellID->6000003],
+
+Cell["A pair in an ordinary list is not an Index object.", "Notes",
+ CellID->6000004]
+}, Open]],
+
+Cell[CellGroupData[{
+Cell["See Also", "SeeAlsoSection",
+ CellID->6000005],
+
+Cell[TextData[{
+ Cell[BoxData[ButtonBox["Index", BaseStyle->"Link", ButtonData:>"paclet:ManifoldsWithCorners/ref/Index"]], "InlineSeeAlsoFunction"],
+ StyleBox[" \[FilledVerySmallSquare] ", "InlineSeparator"],
+ Cell[BoxData[ButtonBox["IndexSetQ", BaseStyle->"Link", ButtonData:>"paclet:ManifoldsWithCorners/ref/IndexSetQ"]], "InlineSeeAlsoFunction"],
+ StyleBox[" \[FilledVerySmallSquare] ", "InlineSeparator"],
+ Cell[BoxData[ButtonBox["CreateIndexSet", BaseStyle->"Link", ButtonData:>"paclet:ManifoldsWithCorners/ref/CreateIndexSet"]], "InlineSeeAlsoFunction"]
+}], "SeeAlso",
+ CellID->6000006]
+}, Open]],
+
+Cell[CellGroupData[{
+Cell["Related Guides", "MoreAboutSection",
+ CellID->6000007],
+
+Cell[TextData[
+ ButtonBox["ManifoldsWithCorners", BaseStyle->"Link", ButtonData:>"paclet:ManifoldsWithCorners/guide/ManifoldsWithCorners"]], "MoreAbout",
+ CellID->6000008]
+}, Open]],
+
+Cell[CellGroupData[{
+Cell["Examples Initialization", "ExamplesInitializationSection",
+ CellID->6000009],
+
+Cell[BoxData[RowBox[{"Needs", "[", "\"ManifoldsWithCorners`\"", "]"}]], "ExampleInitialization",
+ CellID->6000010]
+}, Open]],
+
+Cell[CellGroupData[{
+Cell["Basic Examples", "PrimaryExamplesSection",
+ CellID->6000011],
+
+Cell["Test valid indices, a negative integer order, and an ordinary pair:", "ExampleText",
+ CellID->6000012],
+
+Cell[BoxData[RowBox[{"{", "IndexQ", "[", "Index", "[", "a", ",", "2", "]", "]", ",", "IndexQ", "[", "Index", "[", "a", ",", "p", "]", "]", ",", "IndexQ", "[", "Index", "[", "a", ",", "-", "1", "]", "]", ",", "IndexQ", "[", "{", "a", ",", "2", "}", "]", "}"}]], "Input",
+ CellID->6000013, CellTags->"DocumentationTest"],
+
+Cell[BoxData[RowBox[{"{", "True", ",", "True", ",", "False", ",", "False", "}"}]], "Output",
+ CellID->6000014]
+}, Open]],
+
+Cell[CellGroupData[{
+Cell["Metadata", "MetadataSection",
+ CellID->6000015],
+
+Cell[TextData[{"New in: ", Cell["0.1.0", "HistoryData", CellTags->"New"], " | Modified in: ", Cell[" ", "HistoryData", CellTags->"Modified"], " | Obsolete in: ", Cell[" ", "HistoryData", CellTags->"Obsolete"]}], "History",
+ CellID->6000016],
+
+Cell[CellGroupData[{
+Cell["Categorization", "CategorizationSection",
+ CellID->6000017],
+
+Cell["Symbol", "Categorization",
+ CellID->6000018, CellLabel->"Entity Type"],
+
+Cell["ManifoldsWithCorners", "Categorization",
+ CellID->6000019, CellLabel->"Paclet Name"],
+
+Cell["ManifoldsWithCorners`", "Categorization",
+ CellID->6000020, CellLabel->"Context"],
+
+Cell["ManifoldsWithCorners/ref/IndexQ", "Categorization",
+ CellID->6000021, CellLabel->"URI"]
+}, Closed]]
+}, Open]]
+
+},
+WindowSize->{760, 820},
+TaggingRules-><|"Paclet" -> "ManifoldsWithCorners"|>,
+CellContext->"Global`",
+StyleDefinitions->FrontEnd`FileName[{"Wolfram"}, "FunctionPageStylesExt.nb", CharacterEncoding -> "UTF-8"]
+]

@@ -1,0 +1,1365 @@
+(* Content-type: application/vnd.wolfram.mathematica *)
+
+(*** Wolfram Notebook File ***)
+(* http://www.wolfram.com/nb *)
+
+(* CreatedBy='Wolfram 15.0' *)
+
+(*CacheID: 234*)
+(* Internal cache information:
+NotebookFileLineBreakTest
+NotebookFileLineBreakTest
+NotebookDataPosition[       154,          7]
+NotebookDataLength[     48028,       1355]
+NotebookOptionsPosition[     43981,       1285]
+NotebookOutlinePosition[     44404,       1302]
+CellTagsIndexPosition[     44361,       1299]
+WindowFrame->Normal*)
+
+(* Beginning of Notebook Content *)
+Notebook[{
+
+Cell[CellGroupData[{
+Cell["Action and composition formulae for b-operators", "Title",
+ CellChangeTimes->{{4.007054833874729*^9, 4.007054847844068*^9}, {
+  4.007055163146652*^9, 
+  4.007055181403057*^9}},ExpressionUUID->"583e2e08-d1dc-44b6-9c9a-\
+5fedc1d2a1f3"],
+
+Cell[TextData[{
+ "We use ManifoldsWithCorners to derive the action of a residual \
+b-pseudodifferential operator on polyhomogeneous functions. We also derive \
+the composition law for two such operators. For background on \
+b-pseudodifferential operators, see ",
+ StyleBox["Elliptic theory of differential edge operators I ",
+  FontSlant->"Italic"],
+ "(",
+ "Mazzeo, \[OpenCurlyQuote]91) or ",
+ StyleBox["The Atiyah-Patodi-Singer index theorem",
+  FontSlant->"Italic"],
+ " (Melrose, \[OpenCurlyQuote]93)."
+}], "Text",
+ CellChangeTimes->{
+  4.007054822506125*^9, {4.007055197962782*^9, 4.0070552586545362`*^9}, {
+   4.007055293070424*^9, 
+   4.007055325640538*^9}},ExpressionUUID->"21898a5b-667a-4dac-be6d-\
+8e7e37f8911c"],
+
+Cell[TextData[{
+ "Install ManifoldsWithCorners once before running this notebook. Download \
+the .paclet file from the ",
+ ButtonBox["ManifoldsWithCorners releases page",
+  BaseStyle->"Hyperlink",
+  ButtonData->{
+    URL["https://github.com/andyyin99/manifolds-with-corners/releases"], None},
+  ButtonNote->
+   "https://github.com/andyyin99/manifolds-with-corners/releases"],
+ " and evaluate ",
+ Cell[BoxData[
+  RowBox[{"PacletInstall", "[", 
+   RowBox[{
+   "File", "[", "\"\</path/to/ManifoldsWithCorners-0.1.0.paclet\>\"", "]"}], 
+   "]"}]], "InlineWL", "Input",
+  ShowAutoStyles->True,
+  ShowSyntaxStyles->True,
+  LanguageCategory->"Input",
+  ShowStringCharacters->True,ExpressionUUID->
+  "a4db7b8e-e74a-49f1-9f46-cbb1cf7854b7"],
+ " in a separate notebook. Replace the example path with the path to your \
+download."
+}], "Text",ExpressionUUID->"551d3f35-1297-4d61-97ec-bec8f92a5ae5"],
+
+Cell[TextData[{
+ "Start a fresh kernel and choose ",
+ StyleBox["Evaluation \[RightTriangle] Evaluate Notebook",
+  FontWeight->Bold],
+ ". The first input cell loads ManifoldsWithCorners. "
+}], "Text",ExpressionUUID->"be1ec129-6eac-42ec-a01b-4bcfea1bdd95"],
+
+Cell[BoxData[
+ RowBox[{
+  RowBox[{"Needs", "[", "\"\<ManifoldsWithCorners`\>\"", "]"}], 
+  ";"}]], "Input",ExpressionUUID->"26954681-6e0c-4b5e-b70d-00ae79712b42"],
+
+Cell[CellGroupData[{
+
+Cell["Action of b-operators", "Section",
+ CellChangeTimes->{{4.007005866580546*^9, 
+  4.007005874565534*^9}},ExpressionUUID->"3a1b42fd-b8fd-4f0a-b24f-\
+c482c089a02f"],
+
+Cell[CellGroupData[{
+
+Cell["The b-double space", "Subsection",ExpressionUUID->"4e3da06b-071d-49ab-b05b-07dee5d4000a"],
+
+Cell[TextData[{
+ "Let ",
+ Cell[BoxData[
+  FormBox["M", TraditionalForm]], "InlineFormula",ExpressionUUID->
+  "c963af27-aaa9-4a0d-b5c2-8d2540a80a43"],
+ " be a compact ",
+ Cell[BoxData[
+  FormBox["n", TraditionalForm]], "InlineFormula",ExpressionUUID->
+  "29640cd4-e512-4237-a6a2-e0a5f273fab5"],
+ "-dimensional manifold with boundary. In coordinates ",
+ Cell[BoxData[
+  FormBox[
+   RowBox[{
+    RowBox[{"(", 
+     RowBox[{"x", ",", "y"}], ")"}], "\[Element]", 
+    RowBox[{
+     SubscriptBox["\[DoubleStruckCapitalR]", "+"], "\[Times]", 
+     SuperscriptBox["\[DoubleStruckCapitalR]", 
+      RowBox[{"n", "-", "1"}]]}]}], TraditionalForm]], "InlineFormula",
+  ExpressionUUID->"45a531d4-1306-4df5-be71-6104660f9916"],
+ " near the boundary, let ",
+ Cell[BoxData[
+  FormBox[
+   RowBox[{
+    SubscriptBox["\[Mu]", "b"], "=", "|", 
+    FractionBox[
+     RowBox[{"d", "x"}], "x"], "\[ThinSpace]", "dy", "|"}], TraditionalForm]],
+   "InlineFormula",ExpressionUUID->"1ae82f77-ae82-4078-b050-d86524380a53"],
+ " be a section of the b-density bundle. A residual b-pseudodifferential \
+operator (b-",
+ Cell[BoxData[
+  FormBox["\[Psi]DO", TraditionalForm]], "InlineFormula",ExpressionUUID->
+  "c8b09fd3-2fe0-4d83-ad8a-666e066bff22"],
+ "), with kernel ",
+ Cell[BoxData[
+  FormBox[
+   SubscriptBox["K", "A"], TraditionalForm]], "InlineFormula",ExpressionUUID->
+  "4a358f30-2015-4aa9-8623-e48d070a5ffb"],
+ ", acts on functions ",
+ Cell[BoxData[
+  FormBox["u", TraditionalForm]], "InlineFormula",ExpressionUUID->
+  "b75dbb39-89b9-4bde-8c89-60426d8a5131"],
+ " by"
+}], "Text",
+ CellChangeTimes->{{4.006994572788395*^9, 4.006994609787261*^9}, {
+  4.006994678506961*^9, 4.006994713002886*^9}, {4.006994743519782*^9, 
+  4.006994848715358*^9}, {4.0070029840379047`*^9, 
+  4.007002984881885*^9}},ExpressionUUID->"44860976-44b6-4002-bf0f-\
+2ad005ed0fa2"],
+
+Cell[BoxData[
+ FormBox[
+  RowBox[{
+   RowBox[{
+    RowBox[{"(", "A", "u", ")"}], 
+    RowBox[{"(", "p", ")"}]}], "=", 
+   RowBox[{
+    SubscriptBox["\[Integral]", "M"], 
+    RowBox[{
+     SubscriptBox["K", "A"], " ", 
+     RowBox[{"(", 
+      RowBox[{"p", ",", "q"}], ")"}], "\[ThinSpace]", 
+     RowBox[{"u", "(", "q", ")"}], "\[ThinSpace]", 
+     RowBox[{
+      RowBox[{
+       SubscriptBox["\[Mu]", "b"], "(", "q", ")"}], "."}]}]}]}], 
+  TraditionalForm]], "DisplayFormula",
+ CellChangeTimes->{{4.0069949410695457`*^9, 4.006994943780553*^9}, {
+  4.006994999360462*^9, 
+  4.006995005191931*^9}},ExpressionUUID->"8c77a633-b2a0-42ca-8c22-\
+44995e4f221e"],
+
+Cell[TextData[{
+ "Properly, ",
+ Cell[BoxData[
+  FormBox[
+   SubscriptBox["K", "A"], TraditionalForm]], "InlineFormula",ExpressionUUID->
+  "2ee57ac2-790e-4319-871d-16299529c764"],
+ " is treated as a distribution on ",
+ Cell[BoxData[
+  FormBox[
+   SubsuperscriptBox["M", "b", "2"], TraditionalForm]], "InlineFormula",
+  ExpressionUUID->"2c18d0e6-44b5-488f-9e43-2300c34ff202"],
+ ", which is constructed by blowing up ",
+ Cell[BoxData[
+  FormBox[
+   SuperscriptBox["M", "2"], TraditionalForm]], "InlineFormula",
+  ExpressionUUID->"66bb9472-6a76-40c9-933d-f900df631e07"],
+ ". We have coordinates ",
+ Cell[BoxData[
+  FormBox[
+   RowBox[{"(", 
+    RowBox[{
+     SubscriptBox["x", "1"], ",", 
+     SubscriptBox["x", "2"], ",", 
+     SubscriptBox["y", "1"], ",", 
+     SubscriptBox["y", "2"]}], ")"}], TraditionalForm]], "InlineFormula",
+  ExpressionUUID->"575ef265-4d3e-43e6-8e3e-4e070e4fe888"],
+ " on ",
+ Cell[BoxData[
+  FormBox[
+   SuperscriptBox["M", "2"], TraditionalForm]], "InlineFormula",
+  ExpressionUUID->"3d6727b0-208c-4030-a98d-9a30fec79296"],
+ ".  ",
+ Cell[BoxData[
+  FormBox[
+   SuperscriptBox["M", "2"], TraditionalForm]], "InlineFormula",
+  ExpressionUUID->"30320e80-41a7-4b6d-8022-1fd680e14a7b"],
+ " has two boundary faces: ",
+ Cell[BoxData[
+  FormBox[
+   RowBox[{
+    SubscriptBox["b", "1"], "=", 
+    RowBox[{"{", 
+     RowBox[{
+      SubscriptBox["x", "1"], "=", "0"}], "}"}]}], TraditionalForm]], 
+  "InlineFormula",ExpressionUUID->"58bc0728-7278-4b3b-ac15-1794b8a13365"],
+ " and ",
+ Cell[BoxData[
+  FormBox[
+   RowBox[{
+    SubscriptBox["b", "2"], "=", 
+    RowBox[{"{", 
+     RowBox[{
+      SubscriptBox["x", "2"], "=", "0"}], "}"}]}], TraditionalForm]], 
+  "InlineFormula",ExpressionUUID->"2ea5e068-90d3-4507-a807-da06991a44d8"],
+ ". Blowing up the corner ",
+ Cell[BoxData[
+  FormBox[
+   RowBox[{" ", 
+    RowBox[{
+     RowBox[{
+      SubscriptBox["b", "1"], "\[Intersection]", 
+      SubscriptBox["b", "2"]}], "=", 
+     RowBox[{"{", 
+      RowBox[{
+       SubscriptBox["x", "1"], "=", 
+       RowBox[{
+        SubscriptBox["x", "2"], "=", "0"}]}], "}"}]}]}], TraditionalForm]], 
+  "InlineFormula",ExpressionUUID->"88432937-5a6c-447f-8a91-070bb6c2fe9b"],
+ " in ",
+ Cell[BoxData[
+  FormBox[
+   SuperscriptBox["M", "2"], TraditionalForm]], "InlineFormula",
+  ExpressionUUID->"f65325d6-8600-4650-9745-187aafa86784"],
+ ", creates ",
+ Cell[BoxData[
+  FormBox[
+   SubsuperscriptBox["M", "b", "2"], TraditionalForm]], "InlineFormula",
+  ExpressionUUID->"1cfe1d44-7ba8-4c5d-8c46-c655344129a3"],
+ ", a manifold with one additional boundary face, called the front face (",
+ Cell[BoxData[
+  FormBox["ff", TraditionalForm]], "InlineFormula",ExpressionUUID->
+  "578ccf2e-53e2-4486-8687-e4531097053a"],
+ ")."
+}], "Text",
+ CellChangeTimes->{{4.007003005171455*^9, 4.007003183279312*^9}, {
+  4.007003292969926*^9, 4.007003301840067*^9}, {4.0070033802320757`*^9, 
+  4.007003381678308*^9}, {4.007003474071069*^9, 
+  4.007003503033836*^9}},ExpressionUUID->"362e2f3f-0e1e-4e23-b9cd-\
+4e41a470421e"],
+
+Cell[BoxData[{
+ RowBox[{
+  RowBox[{"doubleFaces", "=", 
+   RowBox[{"Range", "[", "3", "]"}]}], ";"}], "\[IndentingNewLine]", 
+ RowBox[{
+  RowBox[{"corner", "=", 
+   RowBox[{"PSubmanifold", "[", 
+    RowBox[{"7", ",", 
+     RowBox[{"{", 
+      RowBox[{"1", ",", "2"}], "}"}], ",", "3", ",", "2"}], "]"}]}], ";"}], "\[IndentingNewLine]", 
+ RowBox[{
+  RowBox[{"\[Beta]", "=", 
+   RowBox[{"BlowUpLiftingMatrix", "[", 
+    RowBox[{"7", ",", 
+     RowBox[{"{", 
+      RowBox[{"1", ",", "2"}], "}"}], ",", "corner"}], "]"}]}], 
+  ";"}]}], "Input",ExpressionUUID->"7bf18407-7218-407c-ba05-73dd2a76d9ad"],
+
+Cell[CellGroupData[{
+
+Cell[BoxData[
+ RowBox[{
+  RowBox[{"CollapseLiftingMatrix", "[", "\[Beta]", "]"}], "//", 
+  "MatrixForm"}]], "Input",
+ CellChangeTimes->{{4.007003399990961*^9, 
+  4.0070034125509377`*^9}},ExpressionUUID->"b1a39106-bd21-4050-ab00-\
+6c641729ec97"],
+
+Cell[BoxData[
+ TagBox[
+  RowBox[{"(", "\[NoBreak]", GridBox[{
+     {"1", "0", "1"},
+     {"0", "1", "1"}
+    },
+    GridBoxAlignment->{"Columns" -> {{Center}}, "Rows" -> {{Baseline}}},
+    GridBoxSpacings->{"Columns" -> {
+        Offset[0.27999999999999997`], {
+         Offset[0.7]}, 
+        Offset[0.27999999999999997`]}, "Rows" -> {
+        Offset[0.2], {
+         Offset[0.4]}, 
+        Offset[0.2]}}], "\[NoBreak]", ")"}],
+  Function[BoxForm`e$, 
+   MatrixForm[BoxForm`e$]]]], "Output",
+ CellChangeTimes->{{4.007003398048627*^9, 4.0070034128593817`*^9}, 
+   4.007055347684368*^9, 
+   4.0070563581016417`*^9},ExpressionUUID->"c94f88a3-7880-4255-aee9-\
+9b7a5c2882bc"]
+}, Open  ]],
+
+Cell[TextData[{
+ "This matrix represents the ",
+ StyleBox["blow-down",
+  FontSlant->"Italic"],
+ ", the opposite operation to blow-up.",
+ " It indicates that ",
+ Cell[BoxData[
+  FormBox[
+   SubscriptBox["b", "1"], TraditionalForm]], "InlineFormula",ExpressionUUID->
+  "fdc9cbbe-4cf3-48dc-8bae-b68db2527476"],
+ " collapses to ",
+ Cell[BoxData[
+  FormBox[
+   SubscriptBox["b", "1"], TraditionalForm]], "InlineFormula",ExpressionUUID->
+  "185be03c-3060-4807-87bf-f5120cffdfd9"],
+ ", ",
+ Cell[BoxData[
+  FormBox[
+   SubscriptBox["b", "2"], TraditionalForm]], "InlineFormula",ExpressionUUID->
+  "69fa944b-3daa-4c5e-8e73-2275726d7cb4"],
+ " collapses to ",
+ Cell[BoxData[
+  FormBox[
+   SubscriptBox["b", "2"], TraditionalForm]], "InlineFormula",ExpressionUUID->
+  "68d211f5-7143-4d06-aa82-0d6d67503a4b"],
+ ", and ",
+ Cell[BoxData[
+  FormBox["ff", TraditionalForm]], "InlineFormula",ExpressionUUID->
+  "1ef4371a-215f-4ee0-b9b2-b5405f110747"],
+ " collapses to the intersection of ",
+ Cell[BoxData[
+  FormBox[
+   SubscriptBox["b", "1"], TraditionalForm]], "InlineFormula",ExpressionUUID->
+  "23ad783e-fcc5-4ba6-9c28-108fd79e13e1"],
+ " and ",
+ Cell[BoxData[
+  FormBox[
+   SubscriptBox["b", "2"], TraditionalForm]], "InlineFormula",ExpressionUUID->
+  "f947eb47-49f2-4c74-b73b-da930419cc69"],
+ "."
+}], "Text",
+ CellChangeTimes->{{4.007003416023713*^9, 4.0070034721134777`*^9}, {
+  4.007003506022571*^9, 4.007003559354987*^9}, {4.007006051512599*^9, 
+  4.007006052082456*^9}, {4.0070067942180758`*^9, 
+  4.00700680825663*^9}},ExpressionUUID->"c391fc50-212c-45ac-a846-\
+62f0677cb699"],
+
+Cell[TextData[{
+ "Now let ",
+ Cell[BoxData[
+  FormBox[
+   SubscriptBox["\[Pi]", "L"], TraditionalForm]], "InlineFormula",
+  ExpressionUUID->"265e100b-920d-4a46-973a-d6f66f02db73"],
+ ", ",
+ Cell[BoxData[
+  FormBox[
+   SubscriptBox["\[Pi]", "R"], TraditionalForm]], "InlineFormula",
+  ExpressionUUID->"232345b8-dbb0-4377-be31-86d81fb49355"],
+ " be the projections ",
+ Cell[BoxData[
+  FormBox[
+   RowBox[{
+    SuperscriptBox["M", "2"], "->", "M"}], TraditionalForm]], "InlineFormula",
+  ExpressionUUID->"87905e7e-8839-47b7-854c-9c213a0a0b57"],
+ ", which project onto the left and right factors of ",
+ Cell[BoxData[
+  FormBox["M", TraditionalForm]], "InlineFormula",ExpressionUUID->
+  "a7b8e5b5-69e2-492d-a697-e1dfc19f21a6"],
+ ", respectively. Then define ",
+ Cell[BoxData[
+  FormBox[
+   RowBox[{
+    SubscriptBox["\[Beta]", "L"], "=", 
+    RowBox[{
+     SubscriptBox["\[Pi]", "L"], "\[SmallCircle]", "\[Beta]"}]}], 
+   TraditionalForm]], "InlineFormula",ExpressionUUID->
+  "c145dcad-086e-4090-8a49-2d4a80ee0087"],
+ " and ",
+ Cell[BoxData[
+  FormBox[
+   RowBox[{
+    SubscriptBox["\[Beta]", "R"], "=", 
+    SubscriptBox["\[Pi]", "R"], "\[SmallCircle]", "\[Beta]"}], 
+   TraditionalForm]], "InlineFormula",ExpressionUUID->
+  "063055b5-3953-4d6f-a078-e2dcaf4716c8"],
+ "."
+}], "Text",
+ CellChangeTimes->{{4.007003579159061*^9, 4.0070036531313066`*^9}, {
+  4.0070041054603653`*^9, 4.0070041115392447`*^9}, {4.007006058571713*^9, 
+  4.007006060387898*^9}, {4.007006814291535*^9, 
+  4.007006816690606*^9}},ExpressionUUID->"4038ee6f-4d91-4661-a26f-\
+380d499e2f18"],
+
+Cell[BoxData[{
+ RowBox[{
+  RowBox[{"\[Pi]L", "=", 
+   RowBox[{"ProjectionLiftingMatrix", "[", 
+    RowBox[{"7", ",", 
+     RowBox[{"{", 
+      RowBox[{"1", ",", "2"}], "}"}], ",", 
+     RowBox[{"PSubmanifold", "[", 
+      RowBox[{"7", ",", 
+       RowBox[{"{", "2", "}"}]}], "]"}]}], "]"}]}], ";"}], "\[IndentingNewLine]", 
+ RowBox[{
+  RowBox[{"\[Pi]R", "=", 
+   RowBox[{"ProjectionLiftingMatrix", "[", 
+    RowBox[{"7", ",", 
+     RowBox[{"{", 
+      RowBox[{"1", ",", "2"}], "}"}], ",", 
+     RowBox[{"PSubmanifold", "[", 
+      RowBox[{"7", ",", 
+       RowBox[{"{", "1", "}"}]}], "]"}]}], "]"}]}], ";"}], "\[IndentingNewLine]", 
+ RowBox[{
+  RowBox[{"\[Beta]L", "=", 
+   RowBox[{"\[Pi]L", ".", "\[Beta]"}]}], ";"}], "\[IndentingNewLine]", 
+ RowBox[{
+  RowBox[{"\[Beta]R", "=", 
+   RowBox[{"\[Pi]R", ".", "\[Beta]"}]}], ";"}]}], "Input",
+ CellChangeTimes->{
+  4.0069987731966467`*^9, 4.007003123334199*^9, {4.0070036373011513`*^9, 
+   4.007003661419572*^9}},ExpressionUUID->"d15ef701-3cf9-4882-8b1e-\
+24627ad9a690"],
+
+Cell[TextData[{
+ "The definition of ",
+ Cell[BoxData[
+  FormBox[
+   RowBox[{"A", " ", "u"}], TraditionalForm]], "InlineFormula",
+  CellChangeTimes->{{4.0069949410695457`*^9, 4.006994943780553*^9}, {
+   4.006994999360462*^9, 4.006995005191931*^9}},ExpressionUUID->
+  "cc3445b1-7e78-4e0d-9beb-974a3b7f532b"],
+ " can be alternatively described as follows. Pull back ",
+ Cell[BoxData[
+  FormBox["u", TraditionalForm]], "InlineFormula",ExpressionUUID->
+  "f7ecf1d3-715d-4ccc-bc1a-21cbf9530af8"],
+ " from the right factor of ",
+ Cell[BoxData[
+  FormBox["M", TraditionalForm]], "InlineFormula",ExpressionUUID->
+  "b83d89ba-8567-43d0-b215-a2c86fd1235d"],
+ " up to ",
+ Cell[BoxData[
+  FormBox[
+   SubsuperscriptBox["M", "b", "2"], TraditionalForm]], "InlineFormula",
+  ExpressionUUID->"656fa394-48c6-4fe7-9647-a04ef5467626"],
+ ", multiply it by ",
+ Cell[BoxData[
+  FormBox[
+   SubscriptBox["K", "A"], TraditionalForm]], "InlineFormula",ExpressionUUID->
+  "adb0e133-d1a8-45b8-8ecd-1f685464dd06"],
+ ", then push the product forward from ",
+ Cell[BoxData[
+  FormBox[
+   SubsuperscriptBox["M", "b", "2"], TraditionalForm]], "InlineFormula",
+  ExpressionUUID->"0bf4b763-5949-4774-9069-59e5277d8e3a"],
+ " to the left factor of ",
+ Cell[BoxData[
+  FormBox["M", TraditionalForm]], "InlineFormula",ExpressionUUID->
+  "ce8396e4-5b16-417d-9fc2-f22a61e8d0e3"],
+ ". This is why we needed to define ",
+ Cell[BoxData[
+  FormBox[
+   RowBox[{
+    SubscriptBox["\[Beta]", "L"], ",", 
+    SubscriptBox["\[Beta]", "R"]}], TraditionalForm]], "InlineFormula",
+  ExpressionUUID->"f755a5fb-81b5-4c0e-a9bb-a0b61a27a158"],
+ "."
+}], "Text",
+ CellChangeTimes->{{4.007003664591565*^9, 4.007003759024621*^9}, {
+   4.007003947935238*^9, 4.0070040196770144`*^9}, {4.007004060646093*^9, 
+   4.0070041259601183`*^9}, 
+   4.007006034356359*^9},ExpressionUUID->"17182808-7830-44e4-8035-\
+d8aec284caab"]
+}, Open  ]],
+
+Cell[CellGroupData[{
+
+Cell["Action on a polyhomogeneous function", "Subsection",
+ CellChangeTimes->{{4.007004160603554*^9, 
+  4.007004163291453*^9}},ExpressionUUID->"875b8ccf-77ce-4571-89d7-\
+4b5fe07429e3"],
+
+Cell[TextData[{
+ "Let ",
+ Cell[BoxData[
+  FormBox[
+   RowBox[{"\[ScriptCapitalE]", "=", 
+    RowBox[{"(", 
+     RowBox[{
+      SubscriptBox["E", "L"], ",", 
+      SubscriptBox["E", "R"], ",", 
+      SubscriptBox["E", "F"]}], ")"}]}], TraditionalForm]], "InlineFormula",
+  ExpressionUUID->"26803fb1-76a2-431b-a0d9-7668412519dd"],
+ " be the index family of the kernel ",
+ Cell[BoxData[
+  FormBox[
+   SubscriptBox["K", "A"], TraditionalForm]], "InlineFormula",ExpressionUUID->
+  "75176ef3-9910-4d01-9d95-82e4577bc487"],
+ " on ",
+ Cell[BoxData[
+  FormBox[
+   SubsuperscriptBox["M", "b", "2"], TraditionalForm]], "InlineFormula",
+  ExpressionUUID->"1a0b107b-0dc8-424d-a771-e7ac74f329b4"],
+ " and ",
+ Cell[BoxData[
+  FormBox["U", TraditionalForm]], "InlineFormula",ExpressionUUID->
+  "cb2a8d2a-6b57-4255-a10b-71cf71f54def"],
+ " the index set of a polyhomogeneous function ",
+ Cell[BoxData[
+  FormBox["u", TraditionalForm]], "InlineFormula",ExpressionUUID->
+  "0e84da80-0efb-4240-94d5-0217507c8806"],
+ " on ",
+ Cell[BoxData[
+  FormBox["M", TraditionalForm]], "InlineFormula",ExpressionUUID->
+  "7c2a72b8-bd3d-4074-ac6a-3335a7ee074b"],
+ ". The following function calculates the index set of ",
+ Cell[BoxData[
+  FormBox[
+   RowBox[{"A", " ", "u"}], TraditionalForm]], "InlineFormula",ExpressionUUID->
+  "91dd1cd2-74a2-4d02-aa31-bc0d75fee43d"],
+ "."
+}], "Text",
+ CellChangeTimes->{{4.0069988012454557`*^9, 4.006998828165462*^9}, {
+  4.006998913331093*^9, 4.006998916821813*^9}, {4.006999095377359*^9, 
+  4.006999110328001*^9}, {4.007053640838511*^9, 4.007053646634297*^9}, {
+  4.0070537239066143`*^9, 
+  4.007053726346786*^9}},ExpressionUUID->"c306603b-7dc1-41d3-af47-\
+a1a4fe03e423"],
+
+Cell[BoxData[
+ RowBox[{
+  RowBox[{
+   RowBox[{"OpActB", "[", 
+    RowBox[{"\[ScriptCapitalE]_", ",", "u_IndexSet"}], "]"}], ":=", 
+   "\[IndentingNewLine]", 
+   RowBox[{"PushforwardConditional", "[", 
+    RowBox[{
+     RowBox[{"\[ScriptCapitalE]", "+", 
+      RowBox[{"Pullback", "[", 
+       RowBox[{
+        RowBox[{"CreateIndexFamily", "[", 
+         RowBox[{"7", ",", 
+          RowBox[{"{", "2", "}"}], ",", 
+          RowBox[{"{", "u", "}"}]}], "]"}], ",", "\[Beta]R"}], "]"}]}], ",", 
+     "\[Beta]L"}], "]"}]}], ";"}]], "Input",
+ CellChangeTimes->{{4.007004257744993*^9, 4.007004264588044*^9}, {
+  4.0070538371436367`*^9, 
+  4.007053854243696*^9}},ExpressionUUID->"aeb2fcb3-6212-4143-a47b-\
+e33bb0b9a24e"],
+
+Cell[TextData[{
+ "As an example, let ",
+ Cell[BoxData[
+  FormBox[
+   RowBox[{
+    SubscriptBox["E", "L"], "=", 
+    RowBox[{"{", 
+     RowBox[{"(", 
+      RowBox[{
+       SubscriptBox["z", 
+        SubscriptBox["A", "L"]], ",", 
+       SubscriptBox["p", 
+        SubscriptBox["A", "L"]]}], ")"}], "}"}]}], TraditionalForm]], 
+  "InlineFormula",ExpressionUUID->"44f611a6-56c0-48ca-9640-be2eb7abaccc"],
+ ", ",
+ Cell[BoxData[
+  FormBox[
+   RowBox[{
+    SubscriptBox["E", "R"], "=", 
+    RowBox[{"{", 
+     RowBox[{"(", 
+      RowBox[{
+       SubscriptBox["z", 
+        SubscriptBox["A", "R"]], ",", 
+       SubscriptBox["p", 
+        SubscriptBox["A", "R"]]}], ")"}], "}"}]}], TraditionalForm]], 
+  "InlineFormula",ExpressionUUID->"052ca2cb-3e1d-411c-80d1-6ccc98cacbcb"],
+ " and ",
+ Cell[BoxData[
+  FormBox[
+   RowBox[{
+    SubscriptBox["E", "F"], "=", 
+    RowBox[{"{", 
+     RowBox[{"(", 
+      RowBox[{
+       SubscriptBox["z", 
+        SubscriptBox["A", "F"]], ",", 
+       SubscriptBox["p", 
+        SubscriptBox["A", "F"]]}], ")"}], "}"}]}], TraditionalForm]], 
+  "InlineFormula",ExpressionUUID->"ccebd399-bae3-460f-a273-0a904cc2bde5"],
+ ". Let ",
+ Cell[BoxData[
+  FormBox["u", TraditionalForm]], "InlineFormula",ExpressionUUID->
+  "887f296f-9ae0-47fc-91c3-e9431ab7fd05"],
+ " have index set ",
+ Cell[BoxData[
+  FormBox[
+   RowBox[{"{", 
+    RowBox[{"(", 
+     RowBox[{"s", ",", "q"}], ")"}], "}"}], TraditionalForm]], 
+  "InlineFormula",ExpressionUUID->"101f2c8f-3254-4e01-80aa-776abc52c863"],
+ "."
+}], "Text",
+ CellChangeTimes->{{4.007004248968729*^9, 4.007004267172065*^9}, {
+  4.007005118180736*^9, 4.00700519035602*^9}, {4.007005231788517*^9, 
+  4.0070052760964193`*^9}, {4.007054349256124*^9, 4.0070543514818373`*^9}, {
+  4.0070554352435923`*^9, 
+  4.007055441641946*^9}},ExpressionUUID->"13810bb7-38ef-45a9-90d4-\
+26f505d2dbb4"],
+
+Cell[CellGroupData[{
+
+Cell[BoxData[{
+ RowBox[{
+  RowBox[{"actionFamily", "=", 
+   RowBox[{"CreateIndexFamily", "[", 
+    RowBox[{"7", ",", "doubleFaces", ",", "\[IndentingNewLine]", 
+     RowBox[{"Table", "[", 
+      RowBox[{
+       RowBox[{"CreateIndexSet", "[", 
+        RowBox[{"{", 
+         RowBox[{"{", 
+          RowBox[{
+           SubscriptBox["zA", "f"], ",", 
+           SubscriptBox["pA", "f"]}], "}"}], "}"}], "]"}], ",", 
+       RowBox[{"{", 
+        RowBox[{"f", ",", 
+         RowBox[{"{", 
+          RowBox[{"L", ",", "R", ",", "F"}], "}"}]}], "}"}]}], "]"}]}], 
+    "]"}]}], ";"}], "\[IndentingNewLine]", 
+ RowBox[{
+  RowBox[{"uSet", "=", 
+   RowBox[{"CreateIndexSet", "[", 
+    RowBox[{"{", 
+     RowBox[{"{", 
+      RowBox[{"s", ",", "q"}], "}"}], "}"}], "]"}]}], ";"}], "\[IndentingNewLine]", 
+ RowBox[{
+  RowBox[{"OpActB", "[", 
+   RowBox[{"actionFamily", ",", "uSet"}], "]"}], "/.", "\[VeryThinSpace]", 
+  RowBox[{"fam_IndexFamily", "\[RuleDelayed]", 
+   RowBox[{"IndexFamilyValue", "[", 
+    RowBox[{"fam", ",", "1"}], "]"}]}]}]}], "Input",ExpressionUUID->"7dbc04f0-\
+bc38-49a8-bbcc-da8e25ce73c3"],
+
+Cell[BoxData[
+ TemplateBox[{
+   TemplateBox[{"\"{\"", 
+     TemplateBox[{", ", "\", \"", 
+       TemplateBox[{"\"(\"", 
+         RowBox[{"s", "+", 
+           SubscriptBox["zA", "F"]}], "\", \"", 
+         RowBox[{"q", "+", 
+           SubscriptBox["pA", "F"]}], "\")\""}, "RowDefault"], 
+       TemplateBox[{"\"(\"", 
+         SubscriptBox["zA", "L"], "\", \"", 
+         SubscriptBox["pA", "L"], "\")\""}, "RowDefault"]}, 
+      "RowWithSeparators"], "\"}\""}, "RowDefault"], 
+   RowBox[{
+     RowBox[{"Re", "[", 
+       RowBox[{"s", "+", 
+         SubscriptBox["zA", "R"]}], "]"}], ">", "0"}]},
+  "ConditionalExpression"]], "Output",
+ CellChangeTimes->{4.007004259349893*^9, 4.007005287318309*^9, 
+  4.007055347708235*^9, 
+  4.007056358132126*^9},ExpressionUUID->"0d772fd8-9498-4855-8e54-\
+a1788636b653"]
+}, Open  ]],
+
+Cell[TextData[{
+ "Note that the index sets ",
+ Cell[BoxData[
+  FormBox[
+   RowBox[{
+    SubscriptBox["E", "L"], ",", 
+    SubscriptBox["E", "F"]}], TraditionalForm]], "InlineFormula",
+  ExpressionUUID->"4b9cbc82-c297-4cba-8a95-d6a716832248"],
+ " contribute to the index set of ",
+ Cell[BoxData[
+  FormBox[
+   RowBox[{"A", " ", "u"}], TraditionalForm]], "InlineFormula",ExpressionUUID->
+  "4d34854d-f01f-4f2a-8fff-6e91396648c5"],
+ ". The index set ",
+ Cell[BoxData[
+  FormBox[
+   SubscriptBox["E", "R"], TraditionalForm]], "InlineFormula",ExpressionUUID->
+  "44354dd6-c80b-4ef9-a1be-d9e059302e52"],
+ " does not contribute. However, due to the condition ",
+ Cell[BoxData[
+  FormBox[
+   RowBox[{
+    RowBox[{"Re", "(", 
+     RowBox[{"s", "+", 
+      SubscriptBox["z", 
+       SubscriptBox["A", "R"]]}], ")"}], ">", "0"}], TraditionalForm]], 
+  "InlineFormula",ExpressionUUID->"372c854a-ee3c-4ed4-bf31-d552240cae15"],
+ ", the set ",
+ Cell[BoxData[
+  FormBox[
+   SubscriptBox["E", "R"], TraditionalForm]], "InlineFormula",ExpressionUUID->
+  "6dad6924-9233-4517-a9a2-7e24513aabf0"],
+ " does determine whether ",
+ Cell[BoxData[
+  FormBox[
+   RowBox[{"A", " ", "u"}], TraditionalForm]], "InlineFormula",ExpressionUUID->
+  "236efa11-06c2-4c88-a6ce-1fde9119c2e8"],
+ " is well-defined. The above formula is a special case of the general \
+mapping properties of b-pseudodifferential operators; see, e.g., Mazzeo (\
+\[OpenCurlyQuote]91)."
+}], "Text",
+ CellChangeTimes->{{4.00700419327352*^9, 4.00700421302319*^9}, {
+  4.007005293724395*^9, 4.007005411296605*^9}, {4.007005805247102*^9, 
+  4.007005855153338*^9}},ExpressionUUID->"ea8de3ed-cf9c-4ab7-b10f-\
+0d2edc8f8ac4"]
+}, Open  ]]
+}, Open  ]],
+
+Cell[CellGroupData[{
+
+Cell["Composition of b-operators", "Section",
+ CellChangeTimes->{
+  4.007005877026498*^9},ExpressionUUID->"10788652-bccd-4772-834a-\
+62536de1dac0"],
+
+Cell[CellGroupData[{
+
+Cell["Triple space", "Subsection",
+ CellChangeTimes->{{4.0070058940607967`*^9, 
+  4.007005895047035*^9}},ExpressionUUID->"2c2a623c-6fde-4428-8dd6-\
+48cd86c22e1d"],
+
+Cell[TextData[{
+ "We now derive a formula for compositions of b-operators. Let ",
+ Cell[BoxData[
+  FormBox[
+   RowBox[{"A", ",", " ", "B"}], TraditionalForm]], "InlineFormula",
+  ExpressionUUID->"e0505ab7-1741-41db-8e82-bfb2a696d861"],
+ " be residual b-pseudodifferential operators with scalar kernels ",
+ Cell[BoxData[
+  FormBox[
+   RowBox[{
+    SubscriptBox["K", "A"], ",", 
+    SubscriptBox["K", "B"]}], TraditionalForm]], "InlineFormula",
+  ExpressionUUID->"e6856167-a2cb-4a53-bd4a-55df9ed57d4a"],
+ ".The kernel of their composition is ",
+ Cell[BoxData[
+  FormBox[
+   RowBox[{
+    RowBox[{
+     SubscriptBox["K", "AB"], "(", 
+     RowBox[{"p", ",", "r"}], ")"}], "=", 
+    RowBox[{
+     SubscriptBox["\[Integral]", "M"], 
+     RowBox[{
+      RowBox[{
+       SubscriptBox["K", "A"], "(", 
+       RowBox[{"p", ",", "q"}], ")"}], "\[ThinSpace]", 
+      RowBox[{
+       SubscriptBox["K", "B"], "(", 
+       RowBox[{"q", ",", "r"}], ")"}], "\[ThinSpace]", 
+      RowBox[{
+       SubscriptBox["\[Mu]", "b"], "(", "q", ")"}]}]}]}], TraditionalForm]], 
+  "InlineFormula",ExpressionUUID->"bdddb502-0ae8-4433-9498-88770c486c55"],
+ ". As before, we can interpret this formula \[OpenCurlyQuote]invariantly\
+\[CloseCurlyQuote] in terms of pullbacks and pushforwards. Recall that ",
+ Cell[BoxData[
+  FormBox[
+   RowBox[{
+    SubscriptBox["K", "A"], ",", " ", 
+    SubscriptBox["K", "B"]}], TraditionalForm]], "InlineFormula",
+  ExpressionUUID->"0bcced4c-01a4-4ccb-b7bd-015e20bec688"],
+ " are distributions on ",
+ Cell[BoxData[
+  FormBox[
+   SubsuperscriptBox["M", "b", "2"], TraditionalForm]], "InlineFormula",
+  ExpressionUUID->"6f5e73d3-334e-450e-bee0-c354c7701805"],
+ ". We construct a \[OpenCurlyQuote]triple\[CloseCurlyQuote] space ",
+ Cell[BoxData[
+  FormBox[
+   SubsuperscriptBox["M", "b", "3"], TraditionalForm]], "InlineFormula",
+  ExpressionUUID->"484628cd-1b12-4a7a-9e02-3ee6311c0b78"],
+ " by blowing up ",
+ Cell[BoxData[
+  FormBox[
+   SuperscriptBox["M", "3"], TraditionalForm]], "InlineFormula",
+  ExpressionUUID->"d644c0ad-8a83-4bc4-b926-395baf2c7278"],
+ ". The space ",
+ Cell[BoxData[
+  FormBox[
+   SubsuperscriptBox["M", "b", "3"], TraditionalForm]], "InlineFormula",
+  ExpressionUUID->"d1b6be07-eee3-4f3c-8884-dbeca7cebbf7"],
+ " admits three projections onto ",
+ Cell[BoxData[
+  FormBox[
+   SubsuperscriptBox["M", "b", "2"], TraditionalForm]], "InlineFormula",
+  ExpressionUUID->"3ba46262-e3b3-4e99-a09c-7ef15e8c8a3a"],
+ ": ",
+ Cell[BoxData[
+  FormBox[
+   SubscriptBox["\[Beta]", "12"], TraditionalForm]], "InlineFormula",
+  ExpressionUUID->"29dc82da-0f11-4cf3-a925-8b4e6e6c3a52"],
+ ", ",
+ Cell[BoxData[
+  FormBox[
+   SubscriptBox["\[Beta]", "13"], TraditionalForm]], "InlineFormula",
+  ExpressionUUID->"8e9307f7-b4b5-4a56-ac82-127dc092f02f"],
+ ", and ",
+ Cell[BoxData[
+  FormBox[
+   SubscriptBox["\[Beta]", "23"], TraditionalForm]], "InlineFormula",
+  ExpressionUUID->"4f005f96-be9b-4f2e-8512-8db2f6423800"],
+ ". Each corresponds to a choice of two out of three factors of ",
+ Cell[BoxData[
+  FormBox["M", TraditionalForm]], "InlineFormula",ExpressionUUID->
+  "acd5b865-e600-4f77-a8f3-9bad95165052"],
+ ". To compute ",
+ Cell[BoxData[
+  FormBox[
+   RowBox[{"A", " ", "B"}], TraditionalForm]], "InlineFormula",ExpressionUUID->
+  "394952d6-f346-43d1-8ae6-720690b8867a"],
+ ", pull back ",
+ Cell[BoxData[
+  FormBox[
+   SubscriptBox["K", "A"], TraditionalForm]], "InlineFormula",ExpressionUUID->
+  "f6eaddea-59db-44e1-9ff8-70d018b4b26a"],
+ " along ",
+ Cell[BoxData[
+  FormBox[
+   SubscriptBox["\[Beta]", "12"], TraditionalForm]], "InlineFormula",
+  ExpressionUUID->"f4207731-8f35-4d95-ba4e-b7ec063c1b7c"],
+ " and ",
+ Cell[BoxData[
+  FormBox[
+   SubscriptBox["K", "B"], TraditionalForm]], "InlineFormula",ExpressionUUID->
+  "203108d6-0747-4699-a931-74bb30733dc6"],
+ " along ",
+ Cell[BoxData[
+  FormBox[
+   SubscriptBox["\[Beta]", "23"], TraditionalForm]], "InlineFormula",
+  ExpressionUUID->"0be35d6d-671d-425f-b76c-26f68bc61bfc"],
+ ", multiply them, then push forward along ",
+ Cell[BoxData[
+  FormBox[
+   SubscriptBox["\[Beta]", "13"], TraditionalForm]], "InlineFormula",
+  ExpressionUUID->"c0b6f9e6-c6f4-4c4e-8633-ad81cb0245c7"],
+ "."
+}], "Text",
+ CellChangeTimes->{{4.007005904926939*^9, 4.007005957723325*^9}, {
+   4.00700600724543*^9, 4.007006026684751*^9}, {4.007006080671977*^9, 
+   4.007006231369151*^9}, {4.0070064864990253`*^9, 4.0070066680337343`*^9}, 
+   4.0070067757972383`*^9, {4.007055413574562*^9, 4.007055423117795*^9}, {
+   4.007055469903029*^9, 
+   4.007055523774376*^9}},ExpressionUUID->"e126f769-1f33-45fc-8331-\
+3960700ce44f"],
+
+Cell[TextData[{
+ "Let us now construct ",
+ Cell[BoxData[
+  FormBox[
+   SubsuperscriptBox["M", "b", "3"], TraditionalForm]], "InlineFormula",
+  ExpressionUUID->"8617fef6-0c59-492e-b5c3-876eac6bca3f"],
+ " and the lifting matrices of ",
+ Cell[BoxData[
+  FormBox[
+   SubscriptBox["\[Beta]", "12"], TraditionalForm]], "InlineFormula",
+  ExpressionUUID->"f28a8e9b-df33-4769-ae86-08addc98aac4"],
+ ", ",
+ Cell[BoxData[
+  FormBox[
+   SubscriptBox["\[Beta]", "13"], TraditionalForm]], "InlineFormula",
+  ExpressionUUID->"b0267696-693f-4b72-94d8-f085706596c2"],
+ ", and ",
+ Cell[BoxData[
+  FormBox[
+   SubscriptBox["\[Beta]", "23"], TraditionalForm]], "InlineFormula",
+  ExpressionUUID->"9367cea8-2975-4f11-a7bc-e72c823b5dae"],
+ ". This space has seven boundary faces, ordered as ",
+ Cell[BoxData[
+  FormBox[
+   RowBox[{
+    RowBox[{"(", 
+     SubscriptBox["b", "1"], ",", 
+     SubscriptBox["b", "2"], ",", 
+     SubscriptBox["b", "12"], ",", 
+     SubscriptBox["b", "3"], ",", 
+     SubscriptBox["b", "123"], ",", 
+     SubscriptBox["b", "13"], ",", 
+     SubscriptBox["b", "23"], ")"}], "."}], TraditionalForm]], 
+  "InlineFormula",ExpressionUUID->"ebcfadb5-5f7a-47fd-8cd4-e0f827004ba8"],
+ " First construct ",
+ Cell[BoxData[
+  FormBox[
+   RowBox[{
+    SubsuperscriptBox["M", "b", "2"], "\[Times]", "M"}], TraditionalForm]], 
+  "InlineFormula",ExpressionUUID->"59979d54-c78b-41f3-bc82-3ee266c873ce"],
+ ". The blow-down ",
+ Cell[BoxData[
+  FormBox[
+   SubscriptBox["\[Beta]", "rel"], TraditionalForm]], "InlineFormula",
+  ExpressionUUID->"5f0cb4f3-53f6-448a-8df3-3b12697152f4"],
+ " maps ",
+ Cell[BoxData[
+  FormBox[
+   SubsuperscriptBox["M", "b", "3"], TraditionalForm]], "InlineFormula",
+  ExpressionUUID->"9c5e1f6a-79a9-41ba-82cd-9535cdee12a2"],
+ " to ",
+ Cell[BoxData[
+  FormBox[
+   RowBox[{
+    SubsuperscriptBox["M", "b", "2"], "\[Times]", "M"}], TraditionalForm]], 
+  "InlineFormula",ExpressionUUID->"7d36103c-4939-47b0-96b0-0d2ae8cc1409"],
+ ". Let ",
+ Cell[BoxData[
+  FormBox[
+   SubscriptBox["\[Pi]", "12"], TraditionalForm]], "InlineFormula",
+  ExpressionUUID->"ffaf71d3-d74c-4b99-bb11-aaefb594aa0f"],
+ " be the projection that discards the third copy of ",
+ Cell[BoxData[
+  FormBox["M", TraditionalForm]], "InlineFormula",ExpressionUUID->
+  "66e0de32-eb2e-45c8-9629-4fdeec07fb43"],
+ ". Then ",
+ Cell[BoxData[
+  FormBox[
+   RowBox[{
+    SubscriptBox["\[Beta]", "12"], "=", 
+    SubscriptBox["\[Pi]", "12"], "\[SmallCircle]", 
+    SubscriptBox["\[Beta]", "rel"]}], TraditionalForm]], "InlineFormula",
+  ExpressionUUID->"7031ee57-db6e-494a-bad9-697cae7835d3"],
+ ". Exchange the 2nd and 3rd factors of ",
+ Cell[BoxData[
+  FormBox["M", TraditionalForm]], "InlineFormula",ExpressionUUID->
+  "1d551ded-dc78-4f79-8362-a9de4b793fc4"],
+ " to obtain ",
+ Cell[BoxData[
+  FormBox[
+   SubscriptBox["\[Beta]", "13"], TraditionalForm]], "InlineFormula",
+  ExpressionUUID->"21d9e94d-7885-4de2-be27-47da61df0823"],
+ ", then exchange the 1st and 2nd factors to obtain ",
+ Cell[BoxData[
+  FormBox[
+   SubscriptBox["\[Beta]", "23"], TraditionalForm]], "InlineFormula",
+  ExpressionUUID->"5a01e945-9ab6-4834-9ded-e695ae6b2e1b"],
+ "."
+}], "Text",
+ CellChangeTimes->{{4.007006127347703*^9, 4.007006127963399*^9}, {
+  4.007006211382483*^9, 4.007006212651348*^9}, {4.0070065807344103`*^9, 
+  4.007006581613632*^9}, {4.007006679274888*^9, 4.00700671342766*^9}, {
+  4.007006768423094*^9, 4.0070067837904797`*^9}, {4.0070532407827187`*^9, 
+  4.0070533493832083`*^9}},ExpressionUUID->"2ea47894-7015-4441-a67f-\
+a89dc6683d38"],
+
+Cell[BoxData[{
+ RowBox[{
+  RowBox[{"centres", "=", 
+   RowBox[{"LociToSubfolds", "[", 
+    RowBox[{"7", ",", 
+     RowBox[{"{", 
+      RowBox[{
+       RowBox[{"{", 
+        RowBox[{"5", ",", 
+         RowBox[{"{", 
+          RowBox[{"3", ",", "4"}], "}"}]}], "}"}], ",", 
+       RowBox[{"{", 
+        RowBox[{"6", ",", 
+         RowBox[{"{", 
+          RowBox[{"1", ",", "4"}], "}"}]}], "}"}], ",", 
+       RowBox[{"{", 
+        RowBox[{"7", ",", 
+         RowBox[{"{", 
+          RowBox[{"2", ",", "4"}], "}"}]}], "}"}]}], "}"}]}], "]"}]}], 
+  ";"}], "\[IndentingNewLine]", 
+ RowBox[{
+  RowBox[{"\[Beta]rel", "=", 
+   RowBox[{"MultiBlowUpLiftingMatrix", "[", 
+    RowBox[{"7", ",", 
+     RowBox[{"Range", "[", "4", "]"}], ",", "centres"}], "]"}]}], ";"}], "\[IndentingNewLine]", 
+ RowBox[{
+  RowBox[{"\[Pi]12", "=", 
+   RowBox[{"ProjectionLiftingMatrix", "[", 
+    RowBox[{"7", ",", 
+     RowBox[{"Range", "[", "4", "]"}], ",", 
+     RowBox[{"PSubmanifold", "[", 
+      RowBox[{"7", ",", 
+       RowBox[{"{", "4", "}"}]}], "]"}]}], "]"}]}], ";"}], "\[IndentingNewLine]", 
+ RowBox[{
+  RowBox[{"\[Beta]12", "=", 
+   RowBox[{"\[Pi]12", ".", "\[Beta]rel"}]}], ";"}], "\[IndentingNewLine]", 
+ RowBox[{
+  RowBox[{"\[Beta]13", "=", 
+   RowBox[{"\[Beta]12", ".", 
+    RowBox[{"PermutationToLiftingMatrix", "[", 
+     RowBox[{
+      RowBox[{"Cycles", "[", 
+       RowBox[{"{", 
+        RowBox[{
+         RowBox[{"{", 
+          RowBox[{"2", ",", "4"}], "}"}], ",", 
+         RowBox[{"{", 
+          RowBox[{"3", ",", "6"}], "}"}]}], "}"}], "]"}], ",", 
+      RowBox[{"Range", "[", "7", "]"}], ",", "7"}], "]"}]}]}], ";"}], "\[IndentingNewLine]", 
+ RowBox[{
+  RowBox[{"\[Beta]23", "=", 
+   RowBox[{"\[Beta]13", ".", 
+    RowBox[{"PermutationToLiftingMatrix", "[", 
+     RowBox[{
+      RowBox[{"Cycles", "[", 
+       RowBox[{"{", 
+        RowBox[{
+         RowBox[{"{", 
+          RowBox[{"1", ",", "2"}], "}"}], ",", 
+         RowBox[{"{", 
+          RowBox[{"6", ",", "7"}], "}"}]}], "}"}], "]"}], ",", 
+      RowBox[{"Range", "[", "7", "]"}], ",", "7"}], "]"}]}]}], 
+  ";"}]}], "Input",
+ CellChangeTimes->{{4.007006761330583*^9, 
+  4.007006761454774*^9}},ExpressionUUID->"d5c7a4b8-a04d-463f-9d41-\
+1136a54630e2"]
+}, Open  ]],
+
+Cell[CellGroupData[{
+
+Cell["Definition of composition", "Subsection",
+ CellChangeTimes->{{4.007053364559359*^9, 4.007053366994514*^9}, {
+  4.0070561932797003`*^9, 
+  4.0070561938732157`*^9}},ExpressionUUID->"ef642030-80fb-43ab-b139-\
+f86d3320a0d8"],
+
+Cell[TextData[{
+ "Number the left, right and front faces of the b-double space 1, 2 and 3, \
+respectively. Let ",
+ Cell[BoxData[
+  FormBox[
+   RowBox[{
+    SubscriptBox["\[ScriptCapitalE]", "A"], "=", 
+    RowBox[{"(", 
+     RowBox[{
+      SubscriptBox["E", 
+       RowBox[{"A", ",", "1"}]], ",", 
+      SubscriptBox["E", 
+       RowBox[{"A", ",", "2"}]], ",", 
+      SubscriptBox["E", 
+       RowBox[{"A", ",", "3"}]]}], ")"}]}], TraditionalForm]], 
+  "InlineFormula",ExpressionUUID->"9b9f52f1-a9eb-485e-b0a4-1094d0582619"],
+ " be the index family of the kernel ",
+ Cell[BoxData[
+  FormBox[
+   SubscriptBox["K", "A"], TraditionalForm]], "InlineFormula",ExpressionUUID->
+  "94656a58-6ee1-4917-8746-032e8c179ee2"],
+ " on ",
+ Cell[BoxData[
+  FormBox[
+   SubsuperscriptBox["M", "b", "2"], TraditionalForm]], "InlineFormula",
+  ExpressionUUID->"f45c1b05-493f-4588-9fa9-1551d22191f6"],
+ ", and define ",
+ Cell[BoxData[
+  FormBox[
+   SubscriptBox["\[ScriptCapitalE]", "B"], TraditionalForm]], "InlineFormula",
+  ExpressionUUID->"88ff9d23-053e-4fde-8598-e2b21afe1bc3"],
+ " similarly. We shall now compute the index family of ",
+ Cell[BoxData[
+  FormBox[
+   RowBox[{"A", " ", "B"}], TraditionalForm]], "InlineFormula",ExpressionUUID->
+  "104a7420-7004-4064-8a89-cc7a341daacc"],
+ "."
+}], "Text",
+ CellChangeTimes->{{4.0070533725931883`*^9, 4.007053376404422*^9}, {
+  4.007053629667179*^9, 4.0070536646267157`*^9}, {4.0070538286728983`*^9, 
+  4.007053831252618*^9}, {4.007053990923687*^9, 
+  4.007054061618781*^9}},ExpressionUUID->"6c6ce257-dab4-4f0f-aab0-\
+e54833f68de9"],
+
+Cell[BoxData[
+ RowBox[{
+  RowBox[{
+   RowBox[{"OpCompositionB", "[", 
+    RowBox[{"\[ScriptCapitalE]a_", ",", "\[ScriptCapitalE]b_"}], "]"}], ":=", 
+   "\[IndentingNewLine]", 
+   RowBox[{"PushforwardConditional", "[", 
+    RowBox[{
+     RowBox[{
+      RowBox[{"Pullback", "[", 
+       RowBox[{"\[ScriptCapitalE]a", ",", "\[Beta]12"}], "]"}], "+", 
+      RowBox[{"Pullback", "[", 
+       RowBox[{"\[ScriptCapitalE]b", ",", "\[Beta]23"}], "]"}]}], ",", 
+     "\[Beta]13"}], "]"}]}], ";"}]], "Input",
+ CellChangeTimes->{{4.007053861683092*^9, 4.007053887920871*^9}, 
+   4.00705397322507*^9},ExpressionUUID->"c6f422c4-e1f6-43e3-887c-\
+4bb068a023bc"],
+
+Cell[TextData[{
+ "As an example, let ",
+ Cell[BoxData[
+  FormBox[
+   RowBox[{
+    SubscriptBox["E", 
+     RowBox[{"A", ",", "L"}]], "=", 
+    RowBox[{"{", 
+     RowBox[{"(", 
+      RowBox[{
+       SubscriptBox["z", 
+        SubscriptBox["A", "L"]], ",", 
+       SubscriptBox["p", 
+        SubscriptBox["A", "L"]]}], ")"}], "}"}]}], TraditionalForm]], 
+  "InlineFormula",ExpressionUUID->"adcfe39a-3f7f-490e-bbfe-b9838e58bea9"],
+ ", ",
+ Cell[BoxData[
+  FormBox[
+   RowBox[{
+    SubscriptBox["E", 
+     RowBox[{"A", ",", "R"}]], "=", 
+    RowBox[{"{", 
+     RowBox[{"(", 
+      RowBox[{
+       SubscriptBox["z", 
+        SubscriptBox["A", "R"]], ",", 
+       SubscriptBox["p", 
+        SubscriptBox["A", "R"]]}], ")"}], "}"}]}], TraditionalForm]], 
+  "InlineFormula",ExpressionUUID->"6fc8ba0d-0676-4952-8bcd-f47ba819733c"],
+ ", ",
+ Cell[BoxData[
+  FormBox[
+   RowBox[{
+    SubscriptBox["E", 
+     RowBox[{"A", ",", "F"}]], "=", 
+    RowBox[{"{", 
+     RowBox[{"(", 
+      RowBox[{
+       SubscriptBox["z", 
+        SubscriptBox["A", "F"]], ",", 
+       SubscriptBox["p", 
+        SubscriptBox["A", "F"]]}], ")"}], "}"}]}], TraditionalForm]], 
+  "InlineFormula",ExpressionUUID->"13e19774-d9b1-49f0-9988-c66d43465940"],
+ " and define ",
+ Cell[BoxData[
+  FormBox[
+   RowBox[{
+    SubscriptBox["E", 
+     RowBox[{"B", ",", "L"}]], ",", " ", 
+    SubscriptBox["E", 
+     RowBox[{"B", ",", "R"}]], ",", " ", 
+    SubscriptBox["E", 
+     RowBox[{"B", ",", "F"}]]}], TraditionalForm]], "InlineFormula",
+  ExpressionUUID->"3ac9576a-3bd3-4032-8867-507463617a14"],
+ " similarly."
+}], "Text",
+ CellChangeTimes->{
+  4.00705398526441*^9, {4.0070540642830048`*^9, 
+   4.007054103266004*^9}},ExpressionUUID->"f2f3f4df-b25b-45dc-b6ae-\
+7d21c9e05edd"],
+
+Cell[CellGroupData[{
+
+Cell[BoxData[{
+ RowBox[{
+  RowBox[{"\[ScriptCapitalE]A", "=", 
+   RowBox[{"CreateIndexFamily", "[", 
+    RowBox[{"7", ",", "doubleFaces", ",", "\[IndentingNewLine]", 
+     RowBox[{"Table", "[", 
+      RowBox[{
+       RowBox[{"CreateIndexSet", "[", 
+        RowBox[{"{", 
+         RowBox[{"{", 
+          RowBox[{
+           SubscriptBox["zA", "f"], ",", 
+           SubscriptBox["pA", "f"]}], "}"}], "}"}], "]"}], ",", 
+       RowBox[{"{", 
+        RowBox[{"f", ",", 
+         RowBox[{"{", 
+          RowBox[{"L", ",", "R", ",", "F"}], "}"}]}], "}"}]}], "]"}]}], 
+    "]"}]}], ";"}], "\[IndentingNewLine]", 
+ RowBox[{
+  RowBox[{"\[ScriptCapitalE]B", "=", 
+   RowBox[{"CreateIndexFamily", "[", 
+    RowBox[{"7", ",", "doubleFaces", ",", "\[IndentingNewLine]", 
+     RowBox[{"Table", "[", 
+      RowBox[{
+       RowBox[{"CreateIndexSet", "[", 
+        RowBox[{"{", 
+         RowBox[{"{", 
+          RowBox[{
+           SubscriptBox["zB", "f"], ",", 
+           SubscriptBox["pB", "f"]}], "}"}], "}"}], "]"}], ",", 
+       RowBox[{"{", 
+        RowBox[{"f", ",", 
+         RowBox[{"{", 
+          RowBox[{"L", ",", "R", ",", "F"}], "}"}]}], "}"}]}], "]"}]}], 
+    "]"}]}], ";"}], "\[IndentingNewLine]", 
+ RowBox[{
+  RowBox[{"OpCompositionB", "[", 
+   RowBox[{"\[ScriptCapitalE]A", ",", "\[ScriptCapitalE]B"}], "]"}], "/.", 
+  "\[VeryThinSpace]", 
+  RowBox[{"fam_IndexFamily", "\[RuleDelayed]", 
+   RowBox[{"Column", "[", 
+    RowBox[{
+     RowBox[{"ViewIndexFamily", "[", "fam", "]"}], "\[LeftDoubleBracket]", 
+     "doubleFaces", "\[RightDoubleBracket]"}], "]"}]}]}]}], "Input",Expression\
+UUID->"b5d320a8-3d09-4e6b-a611-c0d45ee8a556"],
+
+Cell[BoxData[
+ TemplateBox[{
+   TagBox[
+    GridBox[{{
+       TemplateBox[{"\"{\"", 
+         TemplateBox[{", ", "\", \"", 
+           TemplateBox[{"\"(\"", 
+             SubscriptBox["zA", "L"], "\", \"", 
+             SubscriptBox["pA", "L"], "\")\""}, "RowDefault"], 
+           TemplateBox[{"\"(\"", 
+             RowBox[{
+               SubscriptBox["zA", "F"], "+", 
+               SubscriptBox["zB", "L"]}], "\", \"", 
+             RowBox[{
+               SubscriptBox["pA", "F"], "+", 
+               SubscriptBox["pB", "L"]}], "\")\""}, "RowDefault"]}, 
+          "RowWithSeparators"], "\"}\""}, "RowDefault"]}, {
+       TemplateBox[{"\"{\"", 
+         TemplateBox[{", ", "\", \"", 
+           TemplateBox[{"\"(\"", 
+             RowBox[{
+               SubscriptBox["zA", "R"], "+", 
+               SubscriptBox["zB", "F"]}], "\", \"", 
+             RowBox[{
+               SubscriptBox["pA", "R"], "+", 
+               SubscriptBox["pB", "F"]}], "\")\""}, "RowDefault"], 
+           TemplateBox[{"\"(\"", 
+             SubscriptBox["zB", "R"], "\", \"", 
+             SubscriptBox["pB", "R"], "\")\""}, "RowDefault"]}, 
+          "RowWithSeparators"], "\"}\""}, "RowDefault"]}, {
+       TemplateBox[{"\"{\"", 
+         TemplateBox[{", ", "\", \"", 
+           TemplateBox[{"\"(\"", 
+             RowBox[{
+               SubscriptBox["zA", "F"], "+", 
+               SubscriptBox["zB", "F"]}], "\", \"", 
+             RowBox[{
+               SubscriptBox["pA", "F"], "+", 
+               SubscriptBox["pB", "F"]}], "\")\""}, "RowDefault"], 
+           TemplateBox[{"\"(\"", 
+             RowBox[{
+               SubscriptBox["zA", "L"], "+", 
+               SubscriptBox["zB", "R"]}], "\", \"", 
+             RowBox[{
+               SubscriptBox["pA", "L"], "+", 
+               SubscriptBox["pB", "R"]}], "\")\""}, "RowDefault"]}, 
+          "RowWithSeparators"], "\"}\""}, "RowDefault"]}}, 
+     GridBoxAlignment -> {"Columns" -> {{Left}}}, DefaultBaseStyle -> 
+     "Column", 
+     GridBoxItemSize -> {
+      "Columns" -> {{Automatic}}, "Rows" -> {{Automatic}}}], "Column"], 
+   RowBox[{
+     RowBox[{"Re", "[", 
+       RowBox[{
+         SubscriptBox["zA", "R"], "+", 
+         SubscriptBox["zB", "L"]}], "]"}], ">", "0"}]},
+  "ConditionalExpression"]], "Output",
+ CellChangeTimes->{4.0070543298495083`*^9, 4.00705534772611*^9, 
+  4.007056358151623*^9},ExpressionUUID->"12319509-52a7-4814-b38f-\
+473ce472b60b"]
+}, Open  ]],
+
+Cell[TextData[{
+ "This is a special case of the composition formula from, e.g., Mazzeo (\
+\[OpenCurlyQuote]91). Observe that the well-definedness of composition is \
+governed by the right index set of ",
+ Cell[BoxData[
+  FormBox["A", TraditionalForm]], "InlineFormula",ExpressionUUID->
+  "2576ca53-3a18-4816-8565-98624d862044"],
+ " and the left index set of ",
+ Cell[BoxData[
+  FormBox["B", TraditionalForm]], "InlineFormula",ExpressionUUID->
+  "fca748ee-a0d5-485c-bd5e-2f44eacb8373"],
+ "."
+}], "Text",
+ CellChangeTimes->{{4.007053394136011*^9, 4.0070534059032393`*^9}, {
+  4.007054333317087*^9, 4.007054335266632*^9}, {4.007054428328497*^9, 
+  4.0070544468448963`*^9}},ExpressionUUID->"8899c72a-f4e3-4259-8d99-\
+69dd2284eda0"]
+}, Open  ]]
+}, Open  ]]
+}, Open  ]]
+},
+WindowSize->{1100, 790},
+WindowMargins->{{Automatic, Automatic}, {Automatic, Automatic}},
+Visible-> True,
+FrontEndVersion->"15.0 for Mac OS X ARM (64-bit) (July 2, 2026)",
+StyleDefinitions->"Default.nb",
+ExpressionUUID->"a83bd6d1-c378-4ba4-8c49-4f0e587986a8"
+]
+(* End of Notebook Content *)
+
+(* Internal cache information *)
+(*CellTagsOutline
+CellTagsIndex->{}
+*)
+(*CellTagsIndex
+CellTagsIndex->{}
+*)
+(*NotebookFileOutline
+Notebook[{
+Cell[CellGroupData[{
+Cell[576, 22, 239, 4, 70, "Title",ExpressionUUID->"583e2e08-d1dc-44b6-9c9a-5fedc1d2a1f3"],
+Cell[818, 28, 720, 17, 70, "Text",ExpressionUUID->"21898a5b-667a-4dac-be6d-8e7e37f8911c"],
+Cell[1541, 47, 886, 22, 70, "Text",ExpressionUUID->"551d3f35-1297-4d61-97ec-bec8f92a5ae5"],
+Cell[2430, 71, 254, 5, 70, "Text",ExpressionUUID->"be1ec129-6eac-42ec-a01b-4bcfea1bdd95"],
+Cell[2687, 78, 162, 3, 70, "Input",ExpressionUUID->"26954681-6e0c-4b5e-b70d-00ae79712b42"],
+Cell[CellGroupData[{
+Cell[2874, 85, 166, 3, 70, "Section",ExpressionUUID->"3a1b42fd-b8fd-4f0a-b24f-c482c089a02f"],
+Cell[CellGroupData[{
+Cell[3065, 92, 95, 0, 70, "Subsection",ExpressionUUID->"4e3da06b-071d-49ab-b05b-07dee5d4000a"],
+Cell[3163, 94, 1827, 48, 70, "Text",ExpressionUUID->"44860976-44b6-4002-bf0f-2ad005ed0fa2"],
+Cell[4993, 144, 654, 20, 70, "DisplayFormula",ExpressionUUID->"8c77a633-b2a0-42ca-8c22-44995e4f221e"],
+Cell[5650, 166, 2994, 88, 70, "Text",ExpressionUUID->"362e2f3f-0e1e-4e23-b9cd-4e41a470421e"],
+Cell[8647, 256, 595, 16, 70, "Input",ExpressionUUID->"7bf18407-7218-407c-ba05-73dd2a76d9ad"],
+Cell[CellGroupData[{
+Cell[9267, 276, 244, 6, 70, "Input",ExpressionUUID->"b1a39106-bd21-4050-ab00-6c641729ec97"],
+Cell[9514, 284, 671, 19, 70, "Output",ExpressionUUID->"c94f88a3-7880-4255-aee9-9b7a5c2882bc"]
+}, Open  ]],
+Cell[10200, 306, 1568, 45, 70, "Text",ExpressionUUID->"c391fc50-212c-45ac-a846-62f0677cb699"],
+Cell[11771, 353, 1553, 44, 70, "Text",ExpressionUUID->"4038ee6f-4d91-4661-a26f-380d499e2f18"],
+Cell[13327, 399, 1017, 28, 70, "Input",ExpressionUUID->"d15ef701-3cf9-4882-8b1e-24627ad9a690"],
+Cell[14347, 429, 1857, 48, 70, "Text",ExpressionUUID->"17182808-7830-44e4-8035-d8aec284caab"]
+}, Open  ]],
+Cell[CellGroupData[{
+Cell[16241, 482, 184, 3, 70, "Subsection",ExpressionUUID->"875b8ccf-77ce-4571-89d7-4b5fe07429e3"],
+Cell[16428, 487, 1674, 45, 70, "Text",ExpressionUUID->"c306603b-7dc1-41d3-af47-a1a4fe03e423"],
+Cell[18105, 534, 713, 19, 70, "Input",ExpressionUUID->"aeb2fcb3-6212-4143-a47b-e33bb0b9a24e"],
+Cell[18821, 555, 1837, 58, 70, "Text",ExpressionUUID->"13810bb7-38ef-45a9-90d4-26f505d2dbb4"],
+Cell[CellGroupData[{
+Cell[20683, 617, 1099, 30, 70, "Input",ExpressionUUID->"7dbc04f0-bc38-49a8-bbcc-da8e25ce73c3"],
+Cell[21785, 649, 807, 21, 70, "Output",ExpressionUUID->"0d772fd8-9498-4855-8e54-a1788636b653"]
+}, Open  ]],
+Cell[22607, 673, 1656, 44, 70, "Text",ExpressionUUID->"ea8de3ed-cf9c-4ab7-b10f-0d2edc8f8ac4"]
+}, Open  ]]
+}, Open  ]],
+Cell[CellGroupData[{
+Cell[24312, 723, 147, 3, 70, "Section",ExpressionUUID->"10788652-bccd-4772-834a-62536de1dac0"],
+Cell[CellGroupData[{
+Cell[24484, 730, 162, 3, 70, "Subsection",ExpressionUUID->"2c2a623c-6fde-4428-8dd6-48cd86c22e1d"],
+Cell[24649, 735, 4550, 122, 70, "Text",ExpressionUUID->"e126f769-1f33-45fc-8331-3960700ce44f"],
+Cell[29202, 859, 3496, 94, 70, "Text",ExpressionUUID->"2ea47894-7015-4441-a67f-a89dc6683d38"],
+Cell[32701, 955, 2205, 65, 70, "Input",ExpressionUUID->"d5c7a4b8-a04d-463f-9d41-1136a54630e2"]
+}, Open  ]],
+Cell[CellGroupData[{
+Cell[34943, 1025, 226, 4, 70, "Subsection",ExpressionUUID->"ef642030-80fb-43ab-b139-f86d3320a0d8"],
+Cell[35172, 1031, 1562, 42, 70, "Text",ExpressionUUID->"6c6ce257-dab4-4f0f-aab0-e54833f68de9"],
+Cell[36737, 1075, 645, 16, 70, "Input",ExpressionUUID->"c6f422c4-e1f6-43e3-887c-4bb068a023bc"],
+Cell[37385, 1093, 1730, 59, 70, "Text",ExpressionUUID->"f2f3f4df-b25b-45dc-b6ae-7d21c9e05edd"],
+Cell[CellGroupData[{
+Cell[39140, 1156, 1633, 44, 70, "Input",ExpressionUUID->"b5d320a8-3d09-4e6b-a611-c0d45ee8a556"],
+Cell[40776, 1202, 2423, 59, 70, "Output",ExpressionUUID->"12319509-52a7-4814-b38f-473ce472b60b"]
+}, Open  ]],
+Cell[43214, 1264, 727, 16, 70, "Text",ExpressionUUID->"8899c72a-f4e3-4259-8d99-69dd2284eda0"]
+}, Open  ]]
+}, Open  ]]
+}, Open  ]]
+}
+]
+*)
+
+(* End of internal cache information *)
+

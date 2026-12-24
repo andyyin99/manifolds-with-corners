@@ -1,0 +1,140 @@
+(* Content-type: application/vnd.wolfram.mathematica *)
+
+Notebook[{
+
+Cell[CellGroupData[{
+Cell["Pushforward", "ObjectName",
+ CellID->18000001],
+
+Cell[TextData[{Cell["   ", "ModInfo"], Cell[BoxData[RowBox[{"Pushforward", "[", "fam", ",", "lm", "]"}]], "InlineFormula"], " \[LineSeparator]pushes an IndexFamily forward along a LiftingMatrix."}], "Usage",
+ CellID->18000002],
+
+Cell["The family must have the same total face count and defined face set as the source geometry of lm. A mismatch emits a message and returns $Failed.", "Notes",
+ CellID->18000003],
+
+Cell["Each defined face must have a valid IndexSet, even if all its matrix coefficients are zero. Use IndexSet[{}] for vanishing to infinite order. If a defined face has missing or invalid data, Pushforward reports the affected labels and returns $Failed.", "Notes",
+ CellID->18000024],
+
+Cell["For each target face, source exponents are divided by the corresponding positive matrix entries and combined with ExtendedUnion. Logarithmic orders are retained during division.", "Notes",
+ CellID->18000004],
+
+Cell["The result is an IndexFamily on the target geometry. The caller is responsible for geometric, integrability, and density conditions needed for a pushforward theorem.", "Notes",
+ CellID->18000005],
+
+Cell["Use PushforwardConditional to attach the fibre-integrability condition for a b-density index family. PushforwardIntegrabilityCondition returns just the condition.", "Notes",
+ CellID->18000023]
+}, Open]],
+
+Cell[CellGroupData[{
+Cell["See Also", "SeeAlsoSection",
+ CellID->18000006],
+
+Cell[TextData[{
+ Cell[BoxData[ButtonBox["PushforwardConditional", BaseStyle->"Link", ButtonData:>"paclet:ManifoldsWithCorners/ref/PushforwardConditional"]], "InlineSeeAlsoFunction"],
+ StyleBox[" \[FilledVerySmallSquare] ", "InlineSeparator"],
+ Cell[BoxData[ButtonBox["PushforwardIntegrabilityCondition", BaseStyle->"Link", ButtonData:>"paclet:ManifoldsWithCorners/ref/PushforwardIntegrabilityCondition"]], "InlineSeeAlsoFunction"],
+ StyleBox[" \[FilledVerySmallSquare] ", "InlineSeparator"],
+ Cell[BoxData[ButtonBox["IndexFamily", BaseStyle->"Link", ButtonData:>"paclet:ManifoldsWithCorners/ref/IndexFamily"]], "InlineSeeAlsoFunction"],
+ StyleBox[" \[FilledVerySmallSquare] ", "InlineSeparator"],
+ Cell[BoxData[ButtonBox["LiftingMatrix", BaseStyle->"Link", ButtonData:>"paclet:ManifoldsWithCorners/ref/LiftingMatrix"]], "InlineSeeAlsoFunction"],
+ StyleBox[" \[FilledVerySmallSquare] ", "InlineSeparator"],
+ Cell[BoxData[ButtonBox["Pullback", BaseStyle->"Link", ButtonData:>"paclet:ManifoldsWithCorners/ref/Pullback"]], "InlineSeeAlsoFunction"],
+ StyleBox[" \[FilledVerySmallSquare] ", "InlineSeparator"],
+ Cell[BoxData[ButtonBox["ExtendedUnion", BaseStyle->"Link", ButtonData:>"paclet:ManifoldsWithCorners/ref/ExtendedUnion"]], "InlineSeeAlsoFunction"]
+}], "SeeAlso",
+ CellID->18000007]
+}, Open]],
+
+Cell[CellGroupData[{
+Cell["Related Guides", "MoreAboutSection",
+ CellID->18000008],
+
+Cell[TextData[
+ ButtonBox["ManifoldsWithCorners", BaseStyle->"Link", ButtonData:>"paclet:ManifoldsWithCorners/guide/ManifoldsWithCorners"]], "MoreAbout",
+ CellID->18000009]
+}, Open]],
+
+Cell[CellGroupData[{
+Cell["Examples Initialization", "ExamplesInitializationSection",
+ CellID->18000010],
+
+Cell[BoxData[RowBox[{"Needs", "[", "\"ManifoldsWithCorners`\"", "]"}]], "ExampleInitialization",
+ CellID->18000011]
+}, Open]],
+
+Cell[CellGroupData[{
+Cell["Basic Examples", "PrimaryExamplesSection",
+ CellID->18000012],
+
+Cell["Push an exponent 6 forward through a one-face map of exponent 2:", "ExampleText",
+ CellID->18000013],
+
+Cell[BoxData[
+ RowBox[{
+  RowBox[{"lm", "=",
+   RowBox[{"LiftingMatrix", "[",
+    RowBox[{
+     RowBox[{"SparseArray", "[",
+      RowBox[{
+       RowBox[{"{",
+        RowBox[{
+         RowBox[{"{",
+          RowBox[{"1", ",", "1"}], "}"}], "\[Rule]", "2"}], "}"}], ",",
+       RowBox[{"{",
+        RowBox[{"1", ",", "1"}], "}"}], ",",
+       RowBox[{"Missing", "[", "]"}]}], "]"}], ",",
+     RowBox[{"{", "1", "}"}], ",",
+     RowBox[{"{", "1", "}"}], ",", "1", ",", "1"}], "]"}]}], ";",
+  RowBox[{"fam", "=",
+   RowBox[{"CreateIndexFamily", "[",
+    RowBox[{"1", ",",
+     RowBox[{"{", "1", "}"}], ",",
+     RowBox[{"{",
+      RowBox[{"CreateIndexSet", "[",
+       RowBox[{"{",
+        RowBox[{"{",
+         RowBox[{"6", ",", "1"}], "}"}], "}"}], "]"}], "}"}]}], "]"}]}], ";",
+  RowBox[{"List", "@@@",
+   RowBox[{"IndexSetElements", "[",
+    RowBox[{"IndexFamilyValue", "[",
+     RowBox[{
+      RowBox[{"Pushforward", "[",
+       RowBox[{"fam", ",", "lm"}], "]"}], ",", "1"}], "]"}],
+    "]"}]}]}]], "Input",
+ CellID->18000014, CellTags->"DocumentationTest"],
+
+Cell[BoxData[RowBox[{"{", "{", "3", ",", "1", "}", "}"}]], "Output",
+ CellID->18000015]
+}, Open]],
+
+Cell[CellGroupData[{
+Cell["Metadata", "MetadataSection",
+ CellID->18000016],
+
+Cell[TextData[{"New in: ", Cell["0.1.0", "HistoryData", CellTags->"New"], " | Modified in: ", Cell[" ", "HistoryData", CellTags->"Modified"], " | Obsolete in: ", Cell[" ", "HistoryData", CellTags->"Obsolete"]}], "History",
+ CellID->18000017],
+
+Cell[CellGroupData[{
+Cell["Categorization", "CategorizationSection",
+ CellID->18000018],
+
+Cell["Symbol", "Categorization",
+ CellID->18000019, CellLabel->"Entity Type"],
+
+Cell["ManifoldsWithCorners", "Categorization",
+ CellID->18000020, CellLabel->"Paclet Name"],
+
+Cell["ManifoldsWithCorners`", "Categorization",
+ CellID->18000021, CellLabel->"Context"],
+
+Cell["ManifoldsWithCorners/ref/Pushforward", "Categorization",
+ CellID->18000022, CellLabel->"URI"]
+}, Closed]]
+}, Open]]
+
+},
+WindowSize->{760, 820},
+TaggingRules-><|"Paclet" -> "ManifoldsWithCorners"|>,
+CellContext->"Global`",
+StyleDefinitions->FrontEnd`FileName[{"Wolfram"}, "FunctionPageStylesExt.nb", CharacterEncoding -> "UTF-8"]
+]

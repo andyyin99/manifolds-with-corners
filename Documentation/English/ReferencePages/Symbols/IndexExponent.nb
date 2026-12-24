@@ -1,0 +1,91 @@
+(* Content-type: application/vnd.wolfram.mathematica *)
+
+Notebook[{
+
+Cell[CellGroupData[{
+Cell["IndexExponent", "ObjectName",
+ CellID->9000001],
+
+Cell[TextData[{Cell["   ", "ModInfo"], Cell[BoxData[RowBox[{"IndexExponent", "[", "idx", "]"}]], "InlineFormula"], " \[LineSeparator]returns the exponent stored in an Index."}], "Usage",
+ CellID->9000002],
+
+Cell["The exponent is returned without simplification.", "Notes",
+ CellID->9000003]
+}, Open]],
+
+Cell[CellGroupData[{
+Cell["See Also", "SeeAlsoSection",
+ CellID->9000004],
+
+Cell[TextData[{
+ Cell[BoxData[ButtonBox["Index", BaseStyle->"Link", ButtonData:>"paclet:ManifoldsWithCorners/ref/Index"]], "InlineSeeAlsoFunction"],
+ StyleBox[" \[FilledVerySmallSquare] ", "InlineSeparator"],
+ Cell[BoxData[ButtonBox["IndexLogarithmicOrder", BaseStyle->"Link", ButtonData:>"paclet:ManifoldsWithCorners/ref/IndexLogarithmicOrder"]], "InlineSeeAlsoFunction"],
+ StyleBox[" \[FilledVerySmallSquare] ", "InlineSeparator"],
+ Cell[BoxData[ButtonBox["IndexSetElements", BaseStyle->"Link", ButtonData:>"paclet:ManifoldsWithCorners/ref/IndexSetElements"]], "InlineSeeAlsoFunction"]
+}], "SeeAlso",
+ CellID->9000005]
+}, Open]],
+
+Cell[CellGroupData[{
+Cell["Related Guides", "MoreAboutSection",
+ CellID->9000006],
+
+Cell[TextData[
+ ButtonBox["ManifoldsWithCorners", BaseStyle->"Link", ButtonData:>"paclet:ManifoldsWithCorners/guide/ManifoldsWithCorners"]], "MoreAbout",
+ CellID->9000007]
+}, Open]],
+
+Cell[CellGroupData[{
+Cell["Examples Initialization", "ExamplesInitializationSection",
+ CellID->9000008],
+
+Cell[BoxData[RowBox[{"Needs", "[", "\"ManifoldsWithCorners`\"", "]"}]], "ExampleInitialization",
+ CellID->9000009]
+}, Open]],
+
+Cell[CellGroupData[{
+Cell["Basic Examples", "PrimaryExamplesSection",
+ CellID->9000010],
+
+Cell["Extract a symbolic exponent:", "ExampleText",
+ CellID->9000011],
+
+Cell[BoxData[RowBox[{"IndexExponent", "[", "Index", "[", "a", "+", "1", ",", "2", "]", "]"}]], "Input",
+ CellID->9000012, CellTags->"DocumentationTest"],
+
+Cell[BoxData[RowBox[{"1", "+", "a"}]], "Output",
+ CellID->9000013]
+}, Open]],
+
+Cell[CellGroupData[{
+Cell["Metadata", "MetadataSection",
+ CellID->9000014],
+
+Cell[TextData[{"New in: ", Cell["0.1.0", "HistoryData", CellTags->"New"], " | Modified in: ", Cell[" ", "HistoryData", CellTags->"Modified"], " | Obsolete in: ", Cell[" ", "HistoryData", CellTags->"Obsolete"]}], "History",
+ CellID->9000015],
+
+Cell[CellGroupData[{
+Cell["Categorization", "CategorizationSection",
+ CellID->9000016],
+
+Cell["Symbol", "Categorization",
+ CellID->9000017, CellLabel->"Entity Type"],
+
+Cell["ManifoldsWithCorners", "Categorization",
+ CellID->9000018, CellLabel->"Paclet Name"],
+
+Cell["ManifoldsWithCorners`", "Categorization",
+ CellID->9000019, CellLabel->"Context"],
+
+Cell["ManifoldsWithCorners/ref/IndexExponent", "Categorization",
+ CellID->9000020, CellLabel->"URI"]
+}, Closed]]
+}, Open]]
+
+},
+WindowSize->{760, 820},
+TaggingRules-><|"Paclet" -> "ManifoldsWithCorners"|>,
+CellContext->"Global`",
+StyleDefinitions->FrontEnd`FileName[{"Wolfram"}, "FunctionPageStylesExt.nb", CharacterEncoding -> "UTF-8"]
+]

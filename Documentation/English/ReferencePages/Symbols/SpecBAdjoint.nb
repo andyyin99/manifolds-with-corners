@@ -1,0 +1,246 @@
+(* Content-type: application/vnd.wolfram.mathematica *)
+
+(*** Wolfram Notebook File ***)
+(* http://www.wolfram.com/nb *)
+
+Notebook[{
+
+Cell[CellGroupData[{
+Cell["SpecBAdjoint", "ObjectName",
+ CellID->4001001],
+
+Cell[TextData[{
+ Cell["   ", "ModInfo"],
+ Cell[BoxData[
+  RowBox[{"SpecBAdjoint", "[", StyleBox["specBL", "TI"], "]"}]], "InlineFormula"],
+ " \[LineSeparator]computes the adjoint boundary spectrum with weight \[Delta]=0.",
+ "\n",
+ Cell["   ", "ModInfo"],
+ Cell[BoxData[
+  RowBox[{"SpecBAdjoint", "[",
+   RowBox[{StyleBox["specBL", "TI"], ",", StyleBox["\[Delta]", "TI"]}],
+  "]"}]], "InlineFormula"],
+ " \[LineSeparator]computes the adjoint boundary spectrum with weight \[Delta]."
+}], "Usage",
+ CellID->4001002],
+
+Cell[BoxData[
+ GridBox[{
+  {StyleBox["specBL", "TI"],
+   Cell["an IndexSet representing a boundary spectrum", "TableText"]},
+  {StyleBox["\[Delta]", "TI"],
+   Cell["a weight satisfying NumberQ (default 0)", "TableText"]},
+  {"result",
+   Cell["an IndexSet with transformed exponents and unchanged logarithmic orders", "TableText"]}
+ }]], "2ColumnTableMod",
+ CellID->4001003],
+
+Cell[TextData[{
+ "Each ",
+ Cell[BoxData[RowBox[{"Index", "[", RowBox[{"z", ",", "p"}], "]"}]], "InlineFormula"],
+ " is replaced by ",
+ Cell[BoxData[
+  RowBox[{"Index", "[",
+   RowBox[{RowBox[{"-", "z", "-", "1", "+", RowBox[{"2", "\[Delta]"}]}], ",", "p"}],
+  "]"}]], "InlineFormula"],
+ "."
+}], "Notes",
+ CellID->4001004],
+
+Cell["The one-argument transformation is an involution: applying it twice returns the original valid IndexSet.", "Notes",
+ CellID->4001005],
+
+Cell["Weights such as 3/4 and 1 + I satisfy NumberQ. Symbolic weights and exact expressions such as Pi and Sqrt[2] leave the call unevaluated.", "Notes",
+ CellID->4001006]
+}, Open]],
+
+Cell[CellGroupData[{
+Cell["See Also", "SeeAlsoSection",
+ CellID->4001010],
+
+Cell[TextData[{
+ Cell[BoxData[
+  ButtonBox["IndexSet",
+   BaseStyle->"Link",
+   ButtonData:>"paclet:ManifoldsWithCorners/ref/IndexSet"]], "InlineSeeAlsoFunction"],
+ StyleBox[" \[FilledVerySmallSquare] ", "InlineSeparator"],
+ Cell[BoxData[
+  ButtonBox["CreateIndexSet",
+   BaseStyle->"Link",
+   ButtonData:>"paclet:ManifoldsWithCorners/ref/CreateIndexSet"]], "InlineSeeAlsoFunction"],
+ StyleBox[" \[FilledVerySmallSquare] ", "InlineSeparator"],
+ Cell[BoxData[ButtonBox["IndexExponent", BaseStyle->"Link", ButtonData:>"paclet:ManifoldsWithCorners/ref/IndexExponent"]], "InlineSeeAlsoFunction"],
+ StyleBox[" \[FilledVerySmallSquare] ", "InlineSeparator"],
+ Cell[BoxData[ButtonBox["IndexLogarithmicOrder", BaseStyle->"Link", ButtonData:>"paclet:ManifoldsWithCorners/ref/IndexLogarithmicOrder"]], "InlineSeeAlsoFunction"]
+}], "SeeAlso",
+ CellID->4001011]
+}, Open]],
+
+Cell[CellGroupData[{
+Cell["Related Guides", "MoreAboutSection",
+ CellID->4001020],
+
+Cell[TextData[
+ ButtonBox["ManifoldsWithCorners",
+  BaseStyle->"Link",
+  ButtonData:>"paclet:ManifoldsWithCorners/guide/ManifoldsWithCorners"]], "MoreAbout",
+ CellID->4001021]
+}, Open]],
+
+Cell[CellGroupData[{
+Cell["Examples Initialization", "ExamplesInitializationSection",
+ CellID->4001030],
+
+Cell[BoxData[
+ RowBox[{"Needs", "[", "\"\<ManifoldsWithCorners`\>\"", "]"}]], "ExampleInitialization",
+CellID->4001031]
+}, Open]],
+
+Cell[CellGroupData[{
+
+Cell["Basic Examples", "PrimaryExamplesSection",
+ CellID->4001040],
+
+Cell["Create a boundary spectrum:", "ExampleText",
+ CellID->4001041],
+
+Cell[BoxData[
+ RowBox[{"spec", "=",
+  RowBox[{"CreateIndexSet", "[",
+   RowBox[{"{",
+    RowBox[{
+     RowBox[{"{", RowBox[{RowBox[{"-", FractionBox["3", "2"]}], ",", "0"}], "}"}],
+     ",",
+     RowBox[{"{", RowBox[{"1", ",", "2"}], "}"}]
+    }],
+   "}"}],
+  "]"}]}]], "Input",
+ CellID->4001042],
+
+Cell[BoxData[
+ RowBox[{"{",
+  RowBox[{
+   RowBox[{"(", RowBox[{RowBox[{"-", FractionBox["3", "2"]}], ",", "0"}], ")"}],
+   ",",
+   RowBox[{"(", RowBox[{"1", ",", "2"}], ")"}]
+  }],
+ "}"}]], "Output",
+ CellID->4001043],
+
+Cell["Compute the unweighted adjoint spectrum:", "ExampleText",
+ CellID->4001044],
+
+Cell[BoxData[
+ RowBox[{"SpecBAdjoint", "[", "spec", "]"}]], "Input",
+ CellID->4001045],
+
+Cell[BoxData[
+ RowBox[{"{",
+  RowBox[{
+   RowBox[{"(", RowBox[{FractionBox["1", "2"], ",", "0"}], ")"}],
+   ",",
+   RowBox[{"(", RowBox[{RowBox[{"-", "2"}], ",", "2"}], ")"}]
+  }],
+ "}"}]], "Output",
+ CellID->4001046],
+
+Cell["Supply a nonzero weight:", "ExampleText",
+ CellID->4001047],
+
+Cell[BoxData[
+ RowBox[{"SpecBAdjoint", "[",
+  RowBox[{"spec", ",", FractionBox["3", "4"]}],
+ "]"}]], "Input",
+ CellID->4001048],
+
+Cell[BoxData[
+ RowBox[{"{",
+  RowBox[{
+   RowBox[{"(", RowBox[{"2", ",", "0"}], ")"}],
+   ",",
+   RowBox[{"(", RowBox[{RowBox[{"-", FractionBox["1", "2"]}], ",", "2"}], ")"}]
+ }],
+ "}"}]], "Output",
+ CellID->4001049]
+
+}, Open]],
+
+Cell[CellGroupData[{
+Cell["More Examples", "ExtendedExamplesSection",
+ CellTags->"ExtendedExamples",
+ CellID->4001050],
+
+Cell[CellGroupData[{
+
+Cell["Properties & Relations", "ExampleSection",
+ CellID->4001051],
+
+Cell["The default adjoint operation is its own inverse:", "ExampleText",
+ CellID->4001052],
+
+Cell[BoxData[
+ RowBox[{
+  RowBox[{"SpecBAdjoint", "[",
+   RowBox[{"SpecBAdjoint", "[", "spec", "]"}],
+  "]"}],
+  "===",
+  "spec"
+ }]], "Input",
+ CellID->4001053],
+
+Cell[BoxData["True"], "Output",
+ CellID->4001054]
+
+}, Open]],
+
+Cell[CellGroupData[{
+
+Cell["Interactive Examples", "ExampleSection",
+ CellID->4001060],
+
+Cell["Move the weight to see how the adjoint exponents translate along the real line:", "ExampleText",
+ CellID->4001061],
+
+Cell[BoxData["Manipulate[With[{adj = SpecBAdjoint[CreateIndexSet[{{-3/2, 0}, {0, 1}, {2, 0}}], delta]}, Column[{adj, NumberLinePlot[IndexExponent /@ IndexSetElements[adj], PlotRange -> {-6, 6}]}]], {{delta, 0}, -2, 2, 1/4}]"], "Input",
+ CellID->4001062]
+}, Open]]
+}, Open]],
+
+Cell[CellGroupData[{
+Cell["Metadata", "MetadataSection",
+ CellID->4001090],
+
+Cell[TextData[{
+ "New in: ",
+ Cell["0.1.0", "HistoryData", CellTags->"New"],
+ " | Modified in: ",
+ Cell[" ", "HistoryData", CellTags->"Modified"],
+ " | Obsolete in: ",
+ Cell[" ", "HistoryData", CellTags->"Obsolete"]
+}], "History",
+ CellID->4001091],
+
+Cell[CellGroupData[{
+Cell["Categorization", "CategorizationSection",
+ CellID->4001092],
+
+Cell["Symbol", "Categorization", CellLabel->"Entity Type", CellID->4001093],
+Cell["ManifoldsWithCorners", "Categorization", CellLabel->"Paclet Name", CellID->4001094],
+Cell["ManifoldsWithCorners`", "Categorization", CellLabel->"Context", CellID->4001095],
+Cell["ManifoldsWithCorners/ref/SpecBAdjoint", "Categorization", CellLabel->"URI", CellID->4001096]
+}, Closed]],
+
+Cell[CellGroupData[{
+Cell["Keywords", "KeywordsSection", CellID->4001097],
+Cell["adjoint boundary spectrum, indicial root, polyhomogeneous index", "Keywords", CellID->4001098]
+}, Closed]]
+}, Open]]
+
+},
+WindowSize->{760, 820},
+WindowMargins->{{Automatic, 0}, {Automatic, 0}},
+TaggingRules-><|"Paclet" -> "ManifoldsWithCorners"|>,
+CellContext->"Global`",
+StyleDefinitions->FrontEnd`FileName[{"Wolfram"}, "FunctionPageStylesExt.nb",
+ CharacterEncoding -> "UTF-8"]
+]

@@ -1,0 +1,117 @@
+(* Content-type: application/vnd.wolfram.mathematica *)
+
+Notebook[{
+
+Cell[CellGroupData[{
+Cell["LiftingSequence", "ObjectName",
+ CellID->21000001],
+
+Cell[TextData[{Cell["   ", "ModInfo"], Cell[BoxData[RowBox[{"LiftingSequence", "[", "totalSourceFaces", ",", "totalTargetFaces", ",", "definedSourceFaces", ",", "definedTargetFaces", ",", "liftSeq", "]"}]], "InlineFormula"], " \[LineSeparator]represents a sparse map from source faces to target faces."}], "Usage",
+ CellID->21000002],
+
+Cell["liftSeq has one position per ambient source face. A positive value gives the target face label. A zero marks a defined source face with no target face. Missing[] marks an undefined source face.", "Notes",
+ CellID->21000003],
+
+Cell["CreateLiftingSequence[arr, totalTargetFaces] takes a nonempty list or sparse vector and a positive integer target count. The length of arr is the ambient source face count. For a list v, use SparseArray[v, Automatic, Missing[]] to preserve explicit zeros. Other sparse backgrounds give a message and $Failed.", "Notes",
+ CellID->21000004],
+
+Cell["CreateLiftingSequence assumes that defined target faces are numbered consecutively from 1 through the largest positive label in arr. If arr has no positive labels, no target faces are defined.", "Notes",
+ CellID->21000024],
+
+Cell["For example, CreateLiftingSequence[{3}, 4] defines target faces 1, 2 and 3. The lifting matrix has zero rows at faces 1 and 2, a 1 at face 3 and Missing[] at face 4. To specify a different set of defined target faces, use the five-argument form of LiftingSequence.", "Notes",
+ CellID->21000025],
+
+Cell["LiftingSequenceQ checks that the face lists contain distinct, in-range integer labels, that the sparse array has the specified source length and background Missing[], and that it stores an entry exactly at each defined source face. Every stored value must be zero or a defined target face label.", "Notes",
+ CellID->21000005],
+
+Cell["LiftingSequenceToLiftingMatrix puts a 1 in the target row for each mapped source column. A defined source face with value 0 has an all-zero active column. Undefined source faces are omitted from the active matrix block.", "Notes",
+ CellID->21000006]
+}, Open]],
+
+Cell[CellGroupData[{
+Cell["See Also", "SeeAlsoSection",
+ CellID->21000007],
+
+Cell[TextData[{
+ Cell[BoxData[ButtonBox["LiftingMatrix", BaseStyle->"Link", ButtonData:>"paclet:ManifoldsWithCorners/ref/LiftingMatrix"]], "InlineSeeAlsoFunction"]
+}], "SeeAlso",
+ CellID->21000008]
+}, Open]],
+
+Cell[CellGroupData[{
+Cell["Related Guides", "MoreAboutSection",
+ CellID->21000009],
+
+Cell[TextData[
+ ButtonBox["ManifoldsWithCorners", BaseStyle->"Link", ButtonData:>"paclet:ManifoldsWithCorners/guide/ManifoldsWithCorners"]], "MoreAbout",
+ CellID->21000010]
+}, Open]],
+
+Cell[CellGroupData[{
+Cell["Examples Initialization", "ExamplesInitializationSection",
+ CellID->21000011],
+
+Cell[BoxData[RowBox[{"Needs", "[", "\"ManifoldsWithCorners`\"", "]"}]], "ExampleInitialization",
+ CellID->21000012]
+}, Open]],
+
+Cell[CellGroupData[{
+Cell["Basic Examples", "PrimaryExamplesSection",
+ CellID->21000013],
+
+Cell["Map source faces 1 and 4 to target faces 1 and 2. Source face 2 is defined with no target, and face 3 is undefined. Validate the sequence and inspect the resulting matrix.", "ExampleText",
+ CellID->21000014],
+
+Cell[BoxData[
+ RowBox[{
+  RowBox[{"ls", "=",
+   RowBox[{"CreateLiftingSequence", "[",
+    RowBox[{
+     RowBox[{"{",
+      RowBox[{"1", ",", "0", ",",
+       RowBox[{"Missing", "[", "]"}], ",", "2"}], "}"}], ",", "2"}], "]"}]}],
+  ";",
+  RowBox[{"lm", "=",
+   RowBox[{"LiftingSequenceToLiftingMatrix", "[", "ls", "]"}]}], ";",
+  RowBox[{"{",
+   RowBox[{
+    RowBox[{"LiftingSequenceQ", "[", "ls", "]"}], ",",
+    RowBox[{"LiftingMatrixSourceFaces", "[", "lm", "]"}], ",",
+    RowBox[{"CollapseLiftingMatrix", "[", "lm", "]"}]}], "}"}]}]], "Input",
+ CellID->21000015, CellTags->"DocumentationTest"],
+
+Cell[BoxData[RowBox[{"{", "True", ",", "{", "1", ",", "2", ",", "4", "}", ",", "{", "{", "1", ",", "0", ",", "0", "}", ",", "{", "0", ",", "0", ",", "1", "}", "}", "}"}]], "Output",
+ CellID->21000016]
+}, Open]],
+
+Cell[CellGroupData[{
+Cell["Metadata", "MetadataSection",
+ CellID->21000017],
+
+Cell[TextData[{"New in: ", Cell["0.1.0", "HistoryData", CellTags->"New"], " | Modified in: ", Cell[" ", "HistoryData", CellTags->"Modified"], " | Obsolete in: ", Cell[" ", "HistoryData", CellTags->"Obsolete"]}], "History",
+ CellID->21000018],
+
+Cell[CellGroupData[{
+Cell["Categorization", "CategorizationSection",
+ CellID->21000019],
+
+Cell["Symbol", "Categorization",
+ CellID->21000020, CellLabel->"Entity Type"],
+
+Cell["ManifoldsWithCorners", "Categorization",
+ CellID->21000021, CellLabel->"Paclet Name"],
+
+Cell["ManifoldsWithCorners`", "Categorization",
+ CellID->21000022, CellLabel->"Context"],
+
+Cell["ManifoldsWithCorners/ref/LiftingSequence", "Categorization",
+ CellID->21000023, CellLabel->"URI"]
+}, Closed]]
+}, Open]]
+
+},
+WindowSize->{760, 820},
+TaggingRules-><|"Paclet" -> "ManifoldsWithCorners"|>,
+CellContext->"Global`",
+StyleDefinitions->FrontEnd`FileName[{"Wolfram"}, "FunctionPageStylesExt.nb", CharacterEncoding -> "UTF-8"]
+]

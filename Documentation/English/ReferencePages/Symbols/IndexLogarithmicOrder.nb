@@ -1,0 +1,91 @@
+(* Content-type: application/vnd.wolfram.mathematica *)
+
+Notebook[{
+
+Cell[CellGroupData[{
+Cell["IndexLogarithmicOrder", "ObjectName",
+ CellID->10000001],
+
+Cell[TextData[{Cell["   ", "ModInfo"], Cell[BoxData[RowBox[{"IndexLogarithmicOrder", "[", "idx", "]"}]], "InlineFormula"], " \[LineSeparator]returns the logarithmic order stored in an Index."}], "Usage",
+ CellID->10000002],
+
+Cell["The stored order may be an integer or a formal symbolic expression.", "Notes",
+ CellID->10000003]
+}, Open]],
+
+Cell[CellGroupData[{
+Cell["See Also", "SeeAlsoSection",
+ CellID->10000004],
+
+Cell[TextData[{
+ Cell[BoxData[ButtonBox["Index", BaseStyle->"Link", ButtonData:>"paclet:ManifoldsWithCorners/ref/Index"]], "InlineSeeAlsoFunction"],
+ StyleBox[" \[FilledVerySmallSquare] ", "InlineSeparator"],
+ Cell[BoxData[ButtonBox["IndexExponent", BaseStyle->"Link", ButtonData:>"paclet:ManifoldsWithCorners/ref/IndexExponent"]], "InlineSeeAlsoFunction"],
+ StyleBox[" \[FilledVerySmallSquare] ", "InlineSeparator"],
+ Cell[BoxData[ButtonBox["IndexQ", BaseStyle->"Link", ButtonData:>"paclet:ManifoldsWithCorners/ref/IndexQ"]], "InlineSeeAlsoFunction"]
+}], "SeeAlso",
+ CellID->10000005]
+}, Open]],
+
+Cell[CellGroupData[{
+Cell["Related Guides", "MoreAboutSection",
+ CellID->10000006],
+
+Cell[TextData[
+ ButtonBox["ManifoldsWithCorners", BaseStyle->"Link", ButtonData:>"paclet:ManifoldsWithCorners/guide/ManifoldsWithCorners"]], "MoreAbout",
+ CellID->10000007]
+}, Open]],
+
+Cell[CellGroupData[{
+Cell["Examples Initialization", "ExamplesInitializationSection",
+ CellID->10000008],
+
+Cell[BoxData[RowBox[{"Needs", "[", "\"ManifoldsWithCorners`\"", "]"}]], "ExampleInitialization",
+ CellID->10000009]
+}, Open]],
+
+Cell[CellGroupData[{
+Cell["Basic Examples", "PrimaryExamplesSection",
+ CellID->10000010],
+
+Cell["Extract the logarithmic order:", "ExampleText",
+ CellID->10000011],
+
+Cell[BoxData[RowBox[{"IndexLogarithmicOrder", "[", "Index", "[", "a", ",", "2", "]", "]"}]], "Input",
+ CellID->10000012, CellTags->"DocumentationTest"],
+
+Cell[BoxData[RowBox[{"2"}]], "Output",
+ CellID->10000013]
+}, Open]],
+
+Cell[CellGroupData[{
+Cell["Metadata", "MetadataSection",
+ CellID->10000014],
+
+Cell[TextData[{"New in: ", Cell["0.1.0", "HistoryData", CellTags->"New"], " | Modified in: ", Cell[" ", "HistoryData", CellTags->"Modified"], " | Obsolete in: ", Cell[" ", "HistoryData", CellTags->"Obsolete"]}], "History",
+ CellID->10000015],
+
+Cell[CellGroupData[{
+Cell["Categorization", "CategorizationSection",
+ CellID->10000016],
+
+Cell["Symbol", "Categorization",
+ CellID->10000017, CellLabel->"Entity Type"],
+
+Cell["ManifoldsWithCorners", "Categorization",
+ CellID->10000018, CellLabel->"Paclet Name"],
+
+Cell["ManifoldsWithCorners`", "Categorization",
+ CellID->10000019, CellLabel->"Context"],
+
+Cell["ManifoldsWithCorners/ref/IndexLogarithmicOrder", "Categorization",
+ CellID->10000020, CellLabel->"URI"]
+}, Closed]]
+}, Open]]
+
+},
+WindowSize->{760, 820},
+TaggingRules-><|"Paclet" -> "ManifoldsWithCorners"|>,
+CellContext->"Global`",
+StyleDefinitions->FrontEnd`FileName[{"Wolfram"}, "FunctionPageStylesExt.nb", CharacterEncoding -> "UTF-8"]
+]

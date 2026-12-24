@@ -1,0 +1,111 @@
+(* Content-type: application/vnd.wolfram.mathematica *)
+
+Notebook[{
+
+Cell[CellGroupData[{
+Cell["PushforwardConditional", "ObjectName",
+ CellID->19000001],
+
+Cell[TextData[{Cell["   ", "ModInfo"], Cell[BoxData[RowBox[{"PushforwardConditional", "[", "fam", ",", "lm", "]"}]], "InlineFormula"], " \[LineSeparator]pushes a b-density index family forward along lm subject to the fibre-integrability condition."}], "Usage",
+ CellID->19000002],
+
+Cell["fam must describe the integrand as a b-density, with the applicable density corrections already included.", "Notes",
+ CellID->19000003],
+
+Cell["The family's defined face set and total face count must match the source geometry of lm. The active matrix entries must be nonnegative integers. Invalid inputs emit a message and return $Failed.", "Notes",
+ CellID->19000004],
+
+Cell["PushforwardIntegrabilityCondition tests whether the real parts of all exponents at the source faces mapped to the interior are strictly positive.", "Notes",
+ CellID->19000005],
+
+Cell["A true condition yields the target IndexFamily. A false condition yields Undefined. An unresolved condition yields ConditionalExpression containing the target family and the condition.", "Notes",
+ CellID->19000006],
+
+Cell["Use ViewIndexFamily on the result to display the target face list with its condition. ViewIndexFamily also passes Undefined through.", "Notes",
+ CellID->19000026],
+
+Cell["The Assumptions option defaults to the current value of $Assumptions. It is used to simplify the joint fibre-integrability condition.", "Notes",
+ CellID->19000007],
+
+Cell["The check concerns fibre integrability. The map must satisfy the geometric hypotheses of the applicable pushforward theorem.", "Notes",
+ CellID->19000008]
+}, Open]],
+
+Cell[CellGroupData[{
+Cell["See Also", "SeeAlsoSection",
+ CellID->19000009],
+
+Cell[TextData[{
+ Cell[BoxData[ButtonBox["PushforwardIntegrabilityCondition", BaseStyle->"Link", ButtonData:>"paclet:ManifoldsWithCorners/ref/PushforwardIntegrabilityCondition"]], "InlineSeeAlsoFunction"],
+ StyleBox[" \[FilledVerySmallSquare] ", "InlineSeparator"],
+ Cell[BoxData[ButtonBox["Pushforward", BaseStyle->"Link", ButtonData:>"paclet:ManifoldsWithCorners/ref/Pushforward"]], "InlineSeeAlsoFunction"],
+ StyleBox[" \[FilledVerySmallSquare] ", "InlineSeparator"],
+ Cell[BoxData[ButtonBox["IndexFamily", BaseStyle->"Link", ButtonData:>"paclet:ManifoldsWithCorners/ref/IndexFamily"]], "InlineSeeAlsoFunction"],
+ StyleBox[" \[FilledVerySmallSquare] ", "InlineSeparator"],
+ Cell[BoxData[ButtonBox["LiftingMatrix", BaseStyle->"Link", ButtonData:>"paclet:ManifoldsWithCorners/ref/LiftingMatrix"]], "InlineSeeAlsoFunction"]
+}], "SeeAlso",
+ CellID->19000010]
+}, Open]],
+
+Cell[CellGroupData[{
+Cell["Related Guides", "MoreAboutSection",
+ CellID->19000011],
+
+Cell[TextData[
+ ButtonBox["ManifoldsWithCorners", BaseStyle->"Link", ButtonData:>"paclet:ManifoldsWithCorners/guide/ManifoldsWithCorners"]], "MoreAbout",
+ CellID->19000012]
+}, Open]],
+
+Cell[CellGroupData[{
+Cell["Examples Initialization", "ExamplesInitializationSection",
+ CellID->19000013],
+
+Cell[BoxData[RowBox[{"Needs", "[", "\"ManifoldsWithCorners`\"", "]"}]], "ExampleInitialization",
+ CellID->19000014]
+}, Open]],
+
+Cell[CellGroupData[{
+Cell["Basic Examples", "PrimaryExamplesSection",
+ CellID->19000015],
+
+Cell["The second source face has a zero column. Inspect the target indices when its exponent is positive, the result at zero, and the condition when its exponent is symbolic.", "ExampleText",
+ CellID->19000016],
+
+Cell[BoxData[RowBox[{"Module", "[", "{", "lm", ",", "source", ",", "accepted", ",", "rejected", ",", "symbolic", "}", ",", "lm", "=", "LiftingMatrix", "[", "SparseArray", "[", "{", "{", "1", ",", "1", "}", "->", "2", ",", "{", "1", ",", "2", "}", "->", "0", "}", ",", "{", "1", ",", "2", "}", ",", "Missing", "[", "]", "]", ",", "{", "1", "}", ",", "{", "1", ",", "2", "}", ",", "1", ",", "2", "]", ";", "source", "=", "Function", "[", "exponent", ",", "CreateIndexFamily", "[", "2", ",", "{", "1", ",", "2", "}", ",", "{", "CreateIndexSet", "[", "{", "{", "6", ",", "1", "}", "}", "]", ",", "CreateIndexSet", "[", "{", "{", "exponent", ",", "0", "}", "}", "]", "}", "]", "]", ";", "accepted", "=", "PushforwardConditional", "[", "source", "[", "1", "]", ",", "lm", "]", ";", "rejected", "=", "PushforwardConditional", "[", "source", "[", "0", "]", ",", "lm", "]", ";", "symbolic", "=", "PushforwardConditional", "[", "source", "[", "a", "]", ",", "lm", ",", "Assumptions", "->", "True", "]", ";", "{", "List", "@@@", "IndexSetElements", "[", "IndexFamilyValue", "[", "accepted", ",", "1", "]", "]", ",", "rejected", ",", "Head", "[", "symbolic", "]", ",", "Last", "[", "symbolic", "]", "}", "]"}]], "Input",
+ CellID->19000017, CellTags->"DocumentationTest"],
+
+Cell[BoxData[RowBox[{"{", "{", "{", "3", ",", "1", "}", "}", ",", "Undefined", ",", "ConditionalExpression", ",", "Re", "[", "a", "]", ">", "0", "}"}]], "Output",
+ CellID->19000018]
+}, Open]],
+
+Cell[CellGroupData[{
+Cell["Metadata", "MetadataSection",
+ CellID->19000019],
+
+Cell[TextData[{"New in: ", Cell["0.1.0", "HistoryData", CellTags->"New"], " | Modified in: ", Cell[" ", "HistoryData", CellTags->"Modified"], " | Obsolete in: ", Cell[" ", "HistoryData", CellTags->"Obsolete"]}], "History",
+ CellID->19000020],
+
+Cell[CellGroupData[{
+Cell["Categorization", "CategorizationSection",
+ CellID->19000021],
+
+Cell["Symbol", "Categorization",
+ CellID->19000022, CellLabel->"Entity Type"],
+
+Cell["ManifoldsWithCorners", "Categorization",
+ CellID->19000023, CellLabel->"Paclet Name"],
+
+Cell["ManifoldsWithCorners`", "Categorization",
+ CellID->19000024, CellLabel->"Context"],
+
+Cell["ManifoldsWithCorners/ref/PushforwardConditional", "Categorization",
+ CellID->19000025, CellLabel->"URI"]
+}, Closed]]
+}, Open]]
+
+},
+WindowSize->{760, 820},
+TaggingRules-><|"Paclet" -> "ManifoldsWithCorners"|>,
+CellContext->"Global`",
+StyleDefinitions->FrontEnd`FileName[{"Wolfram"}, "FunctionPageStylesExt.nb", CharacterEncoding -> "UTF-8"]
+]

@@ -1,0 +1,102 @@
+(* Content-type: application/vnd.wolfram.mathematica *)
+
+Notebook[{
+
+Cell[CellGroupData[{
+Cell["IndexSetElements", "ObjectName",
+ CellID->8000001],
+
+Cell[TextData[{Cell["   ", "ModInfo"], Cell[BoxData[RowBox[{"IndexSetElements", "[", "set", "]"}]], "InlineFormula"], " \[LineSeparator]returns the direct Index elements stored in set as an ordinary list."}], "Usage",
+ CellID->8000002],
+
+Cell["Stored order and repeated entries are preserved. This accessor does not simplify the set.", "Notes",
+ CellID->8000003]
+}, Open]],
+
+Cell[CellGroupData[{
+Cell["See Also", "SeeAlsoSection",
+ CellID->8000004],
+
+Cell[TextData[{
+ Cell[BoxData[ButtonBox["IndexSet", BaseStyle->"Link", ButtonData:>"paclet:ManifoldsWithCorners/ref/IndexSet"]], "InlineSeeAlsoFunction"],
+ StyleBox[" \[FilledVerySmallSquare] ", "InlineSeparator"],
+ Cell[BoxData[ButtonBox["CreateIndexSet", BaseStyle->"Link", ButtonData:>"paclet:ManifoldsWithCorners/ref/CreateIndexSet"]], "InlineSeeAlsoFunction"],
+ StyleBox[" \[FilledVerySmallSquare] ", "InlineSeparator"],
+ Cell[BoxData[ButtonBox["SimplifyIndexSet", BaseStyle->"Link", ButtonData:>"paclet:ManifoldsWithCorners/ref/SimplifyIndexSet"]], "InlineSeeAlsoFunction"]
+}], "SeeAlso",
+ CellID->8000005]
+}, Open]],
+
+Cell[CellGroupData[{
+Cell["Related Guides", "MoreAboutSection",
+ CellID->8000006],
+
+Cell[TextData[
+ ButtonBox["ManifoldsWithCorners", BaseStyle->"Link", ButtonData:>"paclet:ManifoldsWithCorners/guide/ManifoldsWithCorners"]], "MoreAbout",
+ CellID->8000007]
+}, Open]],
+
+Cell[CellGroupData[{
+Cell["Examples Initialization", "ExamplesInitializationSection",
+ CellID->8000008],
+
+Cell[BoxData[RowBox[{"Needs", "[", "\"ManifoldsWithCorners`\"", "]"}]], "ExampleInitialization",
+ CellID->8000009]
+}, Open]],
+
+Cell[CellGroupData[{
+Cell["Basic Examples", "PrimaryExamplesSection",
+ CellID->8000010],
+
+Cell["Extract the entries and display their exponent/order pairs:", "ExampleText",
+ CellID->8000011],
+
+Cell[BoxData[
+ RowBox[{"List", "@@@",
+  RowBox[{"IndexSetElements", "[",
+   RowBox[{"CreateIndexSet", "[",
+    RowBox[{"{",
+     RowBox[{
+      RowBox[{"{",
+       RowBox[{"a", ",", "0"}], "}"}], ",",
+      RowBox[{"{",
+       RowBox[{"a", ",", "2"}], "}"}], ",",
+      RowBox[{"{",
+       RowBox[{"a", ",", "0"}], "}"}]}], "}"}], "]"}], "]"}]}]], "Input",
+ CellID->8000012, CellTags->"DocumentationTest"],
+
+Cell[BoxData[RowBox[{"{", "{", "a", ",", "0", "}", ",", "{", "a", ",", "2", "}", ",", "{", "a", ",", "0", "}", "}"}]], "Output",
+ CellID->8000013]
+}, Open]],
+
+Cell[CellGroupData[{
+Cell["Metadata", "MetadataSection",
+ CellID->8000014],
+
+Cell[TextData[{"New in: ", Cell["0.1.0", "HistoryData", CellTags->"New"], " | Modified in: ", Cell[" ", "HistoryData", CellTags->"Modified"], " | Obsolete in: ", Cell[" ", "HistoryData", CellTags->"Obsolete"]}], "History",
+ CellID->8000015],
+
+Cell[CellGroupData[{
+Cell["Categorization", "CategorizationSection",
+ CellID->8000016],
+
+Cell["Symbol", "Categorization",
+ CellID->8000017, CellLabel->"Entity Type"],
+
+Cell["ManifoldsWithCorners", "Categorization",
+ CellID->8000018, CellLabel->"Paclet Name"],
+
+Cell["ManifoldsWithCorners`", "Categorization",
+ CellID->8000019, CellLabel->"Context"],
+
+Cell["ManifoldsWithCorners/ref/IndexSetElements", "Categorization",
+ CellID->8000020, CellLabel->"URI"]
+}, Closed]]
+}, Open]]
+
+},
+WindowSize->{760, 820},
+TaggingRules-><|"Paclet" -> "ManifoldsWithCorners"|>,
+CellContext->"Global`",
+StyleDefinitions->FrontEnd`FileName[{"Wolfram"}, "FunctionPageStylesExt.nb", CharacterEncoding -> "UTF-8"]
+]

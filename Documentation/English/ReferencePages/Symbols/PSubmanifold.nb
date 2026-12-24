@@ -1,0 +1,96 @@
+(* Content-type: application/vnd.wolfram.mathematica *)
+
+Notebook[{
+
+Cell[CellGroupData[{
+Cell["PSubmanifold", "ObjectName",
+ CellID->16000001],
+
+Cell[TextData[{Cell["   ", "ModInfo"], Cell[BoxData[RowBox[{"PSubmanifold", "[", "totalFaces", ",", "listFaces", ",", "nFF", ",", "codim", "]"}]], "InlineFormula"], " \[LineSeparator]represents a boundary-face locus and optional blow-up data."}], "Usage",
+ CellID->16000002],
+
+Cell["listFaces contains distinct in-range face labels. nFF is the new front face, must be in range, and must not belong to listFaces.", "Notes",
+ CellID->16000003],
+
+Cell["The two-argument form sets nFF and codim to None. The three-argument form sets codim to None.", "Notes",
+ CellID->16000004],
+
+Cell["A concrete codimension must be an integer at least Length[listFaces]. Symbolic scalar codimensions are accepted formally; their geometric constraints must hold when parameters are assigned.", "Notes",
+ CellID->16000005],
+
+Cell["PSubmanifoldQ checks that the ambient face count is positive, the locus labels are distinct and in range, and any supplied front face or codimension satisfies the rules above.", "Notes",
+ CellID->16000006]
+}, Open]],
+
+Cell[CellGroupData[{
+Cell["See Also", "SeeAlsoSection",
+ CellID->16000007],
+
+Cell[TextData[{
+ Cell[BoxData[ButtonBox["LiftingMatrix", BaseStyle->"Link", ButtonData:>"paclet:ManifoldsWithCorners/ref/LiftingMatrix"]], "InlineSeeAlsoFunction"]
+}], "SeeAlso",
+ CellID->16000008]
+}, Open]],
+
+Cell[CellGroupData[{
+Cell["Related Guides", "MoreAboutSection",
+ CellID->16000009],
+
+Cell[TextData[
+ ButtonBox["ManifoldsWithCorners", BaseStyle->"Link", ButtonData:>"paclet:ManifoldsWithCorners/guide/ManifoldsWithCorners"]], "MoreAbout",
+ CellID->16000010]
+}, Open]],
+
+Cell[CellGroupData[{
+Cell["Examples Initialization", "ExamplesInitializationSection",
+ CellID->16000011],
+
+Cell[BoxData[RowBox[{"Needs", "[", "\"ManifoldsWithCorners`\"", "]"}]], "ExampleInitialization",
+ CellID->16000012]
+}, Open]],
+
+Cell[CellGroupData[{
+Cell["Basic Examples", "PrimaryExamplesSection",
+ CellID->16000013],
+
+Cell["Validate a codimension-two corner and reject too small a codimension:", "ExampleText",
+ CellID->16000014],
+
+Cell[BoxData[RowBox[{"{", "PSubmanifoldQ", "[", "PSubmanifold", "[", "3", ",", "{", "1", ",", "2", "}", ",", "3", ",", "2", "]", "]", ",", "PSubmanifoldQ", "[", "PSubmanifold", "[", "3", ",", "{", "1", ",", "2", "}", ",", "3", ",", "1", "]", "]", "}"}]], "Input",
+ CellID->16000015, CellTags->"DocumentationTest"],
+
+Cell[BoxData[RowBox[{"{", "True", ",", "False", "}"}]], "Output",
+ CellID->16000016]
+}, Open]],
+
+Cell[CellGroupData[{
+Cell["Metadata", "MetadataSection",
+ CellID->16000017],
+
+Cell[TextData[{"New in: ", Cell["0.1.0", "HistoryData", CellTags->"New"], " | Modified in: ", Cell[" ", "HistoryData", CellTags->"Modified"], " | Obsolete in: ", Cell[" ", "HistoryData", CellTags->"Obsolete"]}], "History",
+ CellID->16000018],
+
+Cell[CellGroupData[{
+Cell["Categorization", "CategorizationSection",
+ CellID->16000019],
+
+Cell["Symbol", "Categorization",
+ CellID->16000020, CellLabel->"Entity Type"],
+
+Cell["ManifoldsWithCorners", "Categorization",
+ CellID->16000021, CellLabel->"Paclet Name"],
+
+Cell["ManifoldsWithCorners`", "Categorization",
+ CellID->16000022, CellLabel->"Context"],
+
+Cell["ManifoldsWithCorners/ref/PSubmanifold", "Categorization",
+ CellID->16000023, CellLabel->"URI"]
+}, Closed]]
+}, Open]]
+
+},
+WindowSize->{760, 820},
+TaggingRules-><|"Paclet" -> "ManifoldsWithCorners"|>,
+CellContext->"Global`",
+StyleDefinitions->FrontEnd`FileName[{"Wolfram"}, "FunctionPageStylesExt.nb", CharacterEncoding -> "UTF-8"]
+]

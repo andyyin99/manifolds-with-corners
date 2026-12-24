@@ -1,0 +1,143 @@
+(* Content-type: application/vnd.wolfram.mathematica *)
+
+Notebook[{
+
+Cell[CellGroupData[{
+Cell["LiftingMatrix", "ObjectName",
+ CellID->15000001],
+
+Cell[TextData[{Cell["   ", "ModInfo"], Cell[BoxData[RowBox[{"LiftingMatrix", "[", "mat", ",", "targetFaces", ",", "sourceFaces", ",", "totalTargetFaces", ",", "totalSourceFaces", "]"}]], "InlineFormula"], " \[LineSeparator]records the exponents relating target and source boundary defining functions."}], "Usage",
+ CellID->15000002],
+
+Cell["Rows represent target faces and columns represent source faces. mat[[i, j]] is the exponent of source face j in the pullback of target face i.", "Notes",
+ CellID->15000003],
+
+Cell["mat is an ambient SparseArray with background Missing[]. Every entry of the active target-by-source block, including zero entries, must be explicitly defined.", "Notes",
+ CellID->15000004],
+
+Cell["Active face labels have set semantics; their input list order does not change the geometry. Use CollapseLiftingMatrix to inspect the active block.", "Notes",
+ CellID->15000005],
+
+Cell["IdentityLiftingMatrix[m] gives the identity on all m faces. IdentityLiftingMatrix[m, activeFaces] gives the identity on the specified faces and leaves entries outside the active block as Missing[].", "Notes",
+ CellID->15000036],
+
+Cell["LiftingMatrixQ checks the ambient dimensions, valid face labels, a Missing[] array background, and that precisely the active block is defined. Individual operations may impose additional conditions on the coefficients.", "Notes",
+ CellID->15000031],
+
+Cell["The product lm1 . lm2 composes the maps by applying lm2 first, then lm1. The source face labels and ambient source count of lm1 must match the target face labels and ambient target count of lm2.", "Notes",
+ CellID->15000032]
+}, Open]],
+
+Cell[CellGroupData[{
+Cell["See Also", "SeeAlsoSection",
+ CellID->15000006],
+
+Cell[TextData[{
+ Cell[BoxData[ButtonBox["PSubmanifold", BaseStyle->"Link", ButtonData:>"paclet:ManifoldsWithCorners/ref/PSubmanifold"]], "InlineSeeAlsoFunction"],
+ StyleBox[" \[FilledVerySmallSquare] ", "InlineSeparator"],
+ Cell[BoxData[ButtonBox["Pullback", BaseStyle->"Link", ButtonData:>"paclet:ManifoldsWithCorners/ref/Pullback"]], "InlineSeeAlsoFunction"],
+ StyleBox[" \[FilledVerySmallSquare] ", "InlineSeparator"],
+ Cell[BoxData[ButtonBox["Pushforward", BaseStyle->"Link", ButtonData:>"paclet:ManifoldsWithCorners/ref/Pushforward"]], "InlineSeeAlsoFunction"]
+}], "SeeAlso",
+ CellID->15000007]
+}, Open]],
+
+Cell[CellGroupData[{
+Cell["Related Guides", "MoreAboutSection",
+ CellID->15000008],
+
+Cell[TextData[
+ ButtonBox["ManifoldsWithCorners", BaseStyle->"Link", ButtonData:>"paclet:ManifoldsWithCorners/guide/ManifoldsWithCorners"]], "MoreAbout",
+ CellID->15000009]
+}, Open]],
+
+Cell[CellGroupData[{
+Cell["Examples Initialization", "ExamplesInitializationSection",
+ CellID->15000010],
+
+Cell[BoxData[RowBox[{"Needs", "[", "\"ManifoldsWithCorners`\"", "]"}]], "ExampleInitialization",
+ CellID->15000011]
+}, Open]],
+
+Cell[CellGroupData[{
+Cell["Basic Examples", "PrimaryExamplesSection",
+ CellID->15000012],
+
+Cell["Construct a one-face map with exponent 2:", "ExampleText",
+ CellID->15000013],
+
+Cell[BoxData[
+ RowBox[{
+  RowBox[{"lm", "=",
+   RowBox[{"LiftingMatrix", "[",
+    RowBox[{
+     RowBox[{"SparseArray", "[",
+      RowBox[{
+       RowBox[{"{",
+        RowBox[{
+         RowBox[{"{",
+          RowBox[{"1", ",", "1"}], "}"}], "\[Rule]", "2"}], "}"}], ",",
+       RowBox[{"{",
+        RowBox[{"1", ",", "1"}], "}"}], ",",
+       RowBox[{"Missing", "[", "]"}]}], "]"}], ",",
+     RowBox[{"{", "1", "}"}], ",",
+     RowBox[{"{", "1", "}"}], ",", "1", ",", "1"}], "]"}]}], ";",
+  RowBox[{"{",
+   RowBox[{
+    RowBox[{"LiftingMatrixQ", "[", "lm", "]"}], ",",
+    RowBox[{"CollapseLiftingMatrix", "[", "lm", "]"}]}], "}"}]}]], "Input",
+ CellID->15000014, CellTags->"DocumentationTest"],
+
+Cell[BoxData[RowBox[{"{", "True", ",", "{", "{", "2", "}", "}", "}"}]], "Output",
+ CellID->15000015],
+
+Cell["Construct the identity on faces 2 and 4 out of five ambient faces and display its active block.", "ExampleText",
+ CellID->15000037],
+
+Cell[BoxData[RowBox[{"CollapseLiftingMatrix", "[", RowBox[{"IdentityLiftingMatrix", "[", RowBox[{"5", ",", RowBox[{"{", RowBox[{"2", ",", "4"}], "}"}]}], "]"}], "]"}]], "Input",
+ CellID->15000038, CellTags->"DocumentationTest"],
+
+Cell[BoxData[RowBox[{"{", RowBox[{RowBox[{"{", RowBox[{"1", ",", "0"}], "}"}], ",", RowBox[{"{", RowBox[{"0", ",", "1"}], "}"}]}], "}"}]], "Output",
+ CellID->15000039],
+
+Cell["Compose a one-row matrix with a one-column matrix, then read the active block of the result.", "ExampleText",
+ CellID->15000033],
+
+Cell[BoxData[RowBox[{"With", "[", RowBox[{RowBox[{"{", RowBox[{RowBox[{"lm1", "=", RowBox[{"LiftingMatrix", "[", RowBox[{RowBox[{"SparseArray", "[", RowBox[{RowBox[{"{", RowBox[{RowBox[{RowBox[{"{", RowBox[{"1", ",", "1"}], "}"}], "\[Rule]", "1"}], ",", RowBox[{RowBox[{"{", RowBox[{"1", ",", "2"}], "}"}], "\[Rule]", "2"}]}], "}"}], ",", RowBox[{"{", RowBox[{"1", ",", "2"}], "}"}], ",", RowBox[{"Missing", "[", "]"}]}], "]"}], ",", RowBox[{"{", "1", "}"}], ",", RowBox[{"{", RowBox[{"1", ",", "2"}], "}"}], ",", "1", ",", "2"}], "]"}]}], ",", RowBox[{"lm2", "=", RowBox[{"LiftingMatrix", "[", RowBox[{RowBox[{"SparseArray", "[", RowBox[{RowBox[{"{", RowBox[{RowBox[{RowBox[{"{", RowBox[{"1", ",", "1"}], "}"}], "\[Rule]", "3"}], ",", RowBox[{RowBox[{"{", RowBox[{"2", ",", "1"}], "}"}], "\[Rule]", "4"}]}], "}"}], ",", RowBox[{"{", RowBox[{"2", ",", "1"}], "}"}], ",", RowBox[{"Missing", "[", "]"}]}], "]"}], ",", RowBox[{"{", RowBox[{"1", ",", "2"}], "}"}], ",", RowBox[{"{", "1", "}"}], ",", "2", ",", "1"}], "]"}]}]}], "}"}], ",", RowBox[{"CollapseLiftingMatrix", "[", RowBox[{"lm1", ".", "lm2"}], "]"}]}], "]"}]], "Input",
+ CellID->15000034, CellTags->"DocumentationTest"],
+
+Cell[BoxData[RowBox[{"{", RowBox[{"{", "11", "}"}], "}"}]], "Output",
+ CellID->15000035]
+}, Open]],
+
+Cell[CellGroupData[{
+Cell["Metadata", "MetadataSection",
+ CellID->15000016],
+
+Cell[TextData[{"New in: ", Cell["0.1.0", "HistoryData", CellTags->"New"], " | Modified in: ", Cell[" ", "HistoryData", CellTags->"Modified"], " | Obsolete in: ", Cell[" ", "HistoryData", CellTags->"Obsolete"]}], "History",
+ CellID->15000017],
+
+Cell[CellGroupData[{
+Cell["Categorization", "CategorizationSection",
+ CellID->15000018],
+
+Cell["Symbol", "Categorization",
+ CellID->15000019, CellLabel->"Entity Type"],
+
+Cell["ManifoldsWithCorners", "Categorization",
+ CellID->15000020, CellLabel->"Paclet Name"],
+
+Cell["ManifoldsWithCorners`", "Categorization",
+ CellID->15000021, CellLabel->"Context"],
+
+Cell["ManifoldsWithCorners/ref/LiftingMatrix", "Categorization",
+ CellID->15000022, CellLabel->"URI"]
+}, Closed]]
+}, Open]]
+
+},
+WindowSize->{760, 820},
+TaggingRules-><|"Paclet" -> "ManifoldsWithCorners"|>,
+CellContext->"Global`",
+StyleDefinitions->FrontEnd`FileName[{"Wolfram"}, "FunctionPageStylesExt.nb", CharacterEncoding -> "UTF-8"]
+]

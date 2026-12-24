@@ -1,0 +1,143 @@
+(* Content-type: application/vnd.wolfram.mathematica *)
+
+(*** Wolfram Notebook File ***)
+(* http://www.wolfram.com/nb *)
+
+Notebook[{
+
+Cell[CellGroupData[{
+Cell["ManifoldsWithCorners", "GuideTitle",
+ CellID->1001001],
+
+Cell["A Wolfram paclet for analysis on manifolds with corners.", "GuideAbstract",
+ CellID->1001002]
+}, Open]],
+
+Cell[CellGroupData[{
+Cell["", "GuideFunctionsSection",
+ CellID->1001010],
+
+Cell[CellGroupData[{
+Cell["Index Sets and Boundary Spectra", "GuideFunctionsSubsection",
+ CellID->1001011],
+
+Cell[TextData[{
+ Cell[BoxData[
+  ButtonBox["IndexSet",
+   BaseStyle->"Link",
+   ButtonData:>"paclet:ManifoldsWithCorners/ref/IndexSet"]], "InlineGuideFunction"],
+ " \[LongDash] represent a finite collection of polyhomogeneous indices"
+}], "GuideText",
+ CellID->1001012],
+
+Cell[TextData[{
+ Cell[BoxData[
+  ButtonBox["CreateIndexSet",
+   BaseStyle->"Link",
+   ButtonData:>"paclet:ManifoldsWithCorners/ref/CreateIndexSet"]], "InlineGuideFunction"],
+ " \[LongDash] construct an index set from exponent and logarithmic-order pairs"
+}], "GuideText",
+ CellID->1001013],
+
+Cell[TextData[{
+ Cell[BoxData[
+  ButtonBox["SpecBAdjoint",
+   BaseStyle->"Link",
+   ButtonData:>"paclet:ManifoldsWithCorners/ref/SpecBAdjoint"]], "InlineGuideFunction"],
+ " \[LongDash] compute the adjoint of a boundary spectrum"
+}], "GuideText",
+ CellID->1001014]
+}, Open]],
+
+Cell["\t", "GuideDelimiter",
+ CellID->1001020],
+
+Cell[CellGroupData[{
+Cell["Related Operations", "GuideFunctionsSubsection",
+ CellID->1001021],
+
+Cell[TextData[{
+ Cell[BoxData[ButtonBox["IndexQ", BaseStyle->"Link", ButtonData:>"paclet:ManifoldsWithCorners/ref/IndexQ"]], "InlineGuideFunction"],
+ StyleBox[" \[FilledVerySmallSquare] ", "InlineSeparator"],
+ Cell[BoxData[ButtonBox["IndexSetQ", BaseStyle->"Link", ButtonData:>"paclet:ManifoldsWithCorners/ref/IndexSetQ"]], "InlineGuideFunction"],
+ StyleBox[" \[FilledVerySmallSquare] ", "InlineSeparator"],
+ Cell[BoxData[ButtonBox["IndexSetElements", BaseStyle->"Link", ButtonData:>"paclet:ManifoldsWithCorners/ref/IndexSetElements"]], "InlineGuideFunction"],
+ StyleBox[" \[FilledVerySmallSquare] ", "InlineSeparator"],
+ Cell[BoxData[ButtonBox["SimplifyIndexSet", BaseStyle->"Link", ButtonData:>"paclet:ManifoldsWithCorners/ref/SimplifyIndexSet"]], "InlineGuideFunction"],
+ StyleBox[" \[FilledVerySmallSquare] ", "InlineSeparator"],
+ Cell[BoxData[ButtonBox["ExtendedUnion", BaseStyle->"Link", ButtonData:>"paclet:ManifoldsWithCorners/ref/ExtendedUnion"]], "InlineGuideFunction"]
+}], "InlineGuideFunctionListing",
+ CellID->1001022]
+}, Open]],
+
+Cell["\t", "GuideDelimiter",
+ CellID->1001030],
+
+Cell[CellGroupData[{
+Cell["Geometry and Mapping", "GuideFunctionsSubsection",
+ CellID->1001031],
+
+Cell[TextData[{
+ Cell[BoxData[ButtonBox["IndexFamily", BaseStyle->"Link", ButtonData:>"paclet:ManifoldsWithCorners/ref/IndexFamily"]], "InlineGuideFunction"],
+ StyleBox[" \[FilledVerySmallSquare] ", "InlineSeparator"],
+ Cell[BoxData[ButtonBox["Monomial", BaseStyle->"Link", ButtonData:>"paclet:ManifoldsWithCorners/ref/Monomial"]], "InlineGuideFunction"],
+ StyleBox[" \[FilledVerySmallSquare] ", "InlineSeparator"],
+ Cell[BoxData[ButtonBox["LiftingMatrix", BaseStyle->"Link", ButtonData:>"paclet:ManifoldsWithCorners/ref/LiftingMatrix"]], "InlineGuideFunction"],
+ StyleBox[" \[FilledVerySmallSquare] ", "InlineSeparator"],
+ Cell[BoxData[ButtonBox["LiftingSequence", BaseStyle->"Link", ButtonData:>"paclet:ManifoldsWithCorners/ref/LiftingSequence"]], "InlineGuideFunction"],
+ StyleBox[" \[FilledVerySmallSquare] ", "InlineSeparator"],
+ Cell[BoxData[ButtonBox["PSubmanifold", BaseStyle->"Link", ButtonData:>"paclet:ManifoldsWithCorners/ref/PSubmanifold"]], "InlineGuideFunction"],
+ StyleBox[" \[FilledVerySmallSquare] ", "InlineSeparator"],
+ Cell[BoxData[ButtonBox["Pullback", BaseStyle->"Link", ButtonData:>"paclet:ManifoldsWithCorners/ref/Pullback"]], "InlineGuideFunction"],
+ StyleBox[" \[FilledVerySmallSquare] ", "InlineSeparator"],
+ Cell[BoxData[ButtonBox["Pushforward", BaseStyle->"Link", ButtonData:>"paclet:ManifoldsWithCorners/ref/Pushforward"]], "InlineGuideFunction"],
+ StyleBox[" \[FilledVerySmallSquare] ", "InlineSeparator"],
+ Cell[BoxData[ButtonBox["PushforwardConditional", BaseStyle->"Link", ButtonData:>"paclet:ManifoldsWithCorners/ref/PushforwardConditional"]], "InlineGuideFunction"],
+ StyleBox[" \[FilledVerySmallSquare] ", "InlineSeparator"],
+ Cell[BoxData[ButtonBox["PushforwardIntegrabilityCondition", BaseStyle->"Link", ButtonData:>"paclet:ManifoldsWithCorners/ref/PushforwardIntegrabilityCondition"]], "InlineGuideFunction"]
+}], "InlineGuideFunctionListing",
+ CellID->1001032]
+}, Open]]
+}, Open]],
+
+Cell[CellGroupData[{
+Cell["Metadata", "MetadataSection",
+ CellID->1001090],
+
+Cell[CellGroupData[{
+Cell["Categorization", "CategorizationSection",
+ CellID->1001091],
+
+Cell["Guide", "Categorization",
+ CellLabel->"Entity Type",
+ CellID->1001092],
+
+Cell["ManifoldsWithCorners", "Categorization",
+ CellLabel->"Paclet Name",
+ CellID->1001093],
+
+Cell["ManifoldsWithCorners`", "Categorization",
+ CellLabel->"Context",
+ CellID->1001094],
+
+Cell["ManifoldsWithCorners/guide/ManifoldsWithCorners", "Categorization",
+ CellLabel->"URI",
+ CellID->1001095]
+}, Closed]],
+
+Cell[CellGroupData[{
+Cell["Keywords", "KeywordsSection",
+ CellID->1001096],
+
+Cell["polyhomogeneous functions, manifolds with corners, index sets, blow-ups", "Keywords",
+ CellID->1001097]
+}, Closed]]
+}, Open]]
+
+},
+WindowSize->{760, 820},
+WindowMargins->{{Automatic, 0}, {Automatic, 0}},
+TaggingRules-><|"Paclet" -> "ManifoldsWithCorners"|>,
+StyleDefinitions->FrontEnd`FileName[{"Wolfram"}, "GuidePageStylesExt.nb",
+ CharacterEncoding -> "UTF-8"]
+]

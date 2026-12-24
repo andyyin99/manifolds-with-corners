@@ -1,0 +1,219 @@
+(* Content-type: application/vnd.wolfram.mathematica *)
+
+(*** Wolfram Notebook File ***)
+(* http://www.wolfram.com/nb *)
+
+Notebook[{
+
+Cell[CellGroupData[{
+Cell["CreateIndexSet", "ObjectName",
+ CellID->3001001],
+
+Cell[TextData[{
+ Cell["   ", "ModInfo"],
+ Cell[BoxData[
+  RowBox[{"CreateIndexSet", "[", StyleBox["pairs", "TI"], "]"}]], "InlineFormula"],
+ " \[LineSeparator]constructs an IndexSet from exponent and logarithmic-order pairs."
+}], "Usage",
+ CellID->3001002],
+
+Cell[BoxData[
+ GridBox[{
+  {StyleBox["pairs", "TI"],
+   Cell["a list of two-element {exponent, logarithmicOrder} pairs", "TableText"]},
+  {"result",
+   Cell["an IndexSet containing one Index for each pair, in the supplied order", "TableText"]}
+ }]], "2ColumnTableMod",
+ CellID->3001003],
+
+Cell["Integer logarithmic orders must be nonnegative. Exponents may be numeric or symbolic.", "Notes",
+ CellID->3001004],
+
+Cell["CreateIndexSet preserves repeated entries and does not call SimplifyIndexSet.", "Notes",
+ CellID->3001005],
+
+Cell["Malformed pairs or pairs that do not produce valid Index objects cause CreateIndexSet to issue a message and return $Failed.", "Notes",
+ CellID->3001006]
+}, Open]],
+
+Cell[CellGroupData[{
+Cell["See Also", "SeeAlsoSection",
+ CellID->3001010],
+
+Cell[TextData[{
+ Cell[BoxData[
+  ButtonBox["IndexSet",
+   BaseStyle->"Link",
+   ButtonData:>"paclet:ManifoldsWithCorners/ref/IndexSet"]], "InlineSeeAlsoFunction"],
+ StyleBox[" \[FilledVerySmallSquare] ", "InlineSeparator"],
+ Cell[BoxData[ButtonBox["Index", BaseStyle->"Link", ButtonData:>"paclet:ManifoldsWithCorners/ref/Index"]], "InlineSeeAlsoFunction"],
+ StyleBox[" \[FilledVerySmallSquare] ", "InlineSeparator"],
+ Cell[BoxData[ButtonBox["IndexQ", BaseStyle->"Link", ButtonData:>"paclet:ManifoldsWithCorners/ref/IndexQ"]], "InlineSeeAlsoFunction"],
+ StyleBox[" \[FilledVerySmallSquare] ", "InlineSeparator"],
+ Cell[BoxData[ButtonBox["IndexSetElements", BaseStyle->"Link", ButtonData:>"paclet:ManifoldsWithCorners/ref/IndexSetElements"]], "InlineSeeAlsoFunction"],
+ StyleBox[" \[FilledVerySmallSquare] ", "InlineSeparator"],
+ Cell[BoxData[ButtonBox["SimplifyIndexSet", BaseStyle->"Link", ButtonData:>"paclet:ManifoldsWithCorners/ref/SimplifyIndexSet"]], "InlineSeeAlsoFunction"]
+}], "SeeAlso",
+ CellID->3001011]
+}, Open]],
+
+Cell[CellGroupData[{
+Cell["Related Guides", "MoreAboutSection",
+ CellID->3001020],
+
+Cell[TextData[
+ ButtonBox["ManifoldsWithCorners",
+  BaseStyle->"Link",
+  ButtonData:>"paclet:ManifoldsWithCorners/guide/ManifoldsWithCorners"]], "MoreAbout",
+ CellID->3001021]
+}, Open]],
+
+Cell[CellGroupData[{
+Cell["Examples Initialization", "ExamplesInitializationSection",
+ CellID->3001030],
+
+Cell[BoxData[
+ RowBox[{"Needs", "[", "\"\<ManifoldsWithCorners`\>\"", "]"}]], "ExampleInitialization",
+CellID->3001031]
+}, Open]],
+
+Cell[CellGroupData[{
+
+Cell["Basic Examples", "PrimaryExamplesSection",
+ CellID->3001040],
+
+Cell["Construct an IndexSet with exact, symbolic, and repeated exponents:", "ExampleText",
+ CellID->3001041],
+
+Cell[BoxData[
+ RowBox[{"set", "=",
+  RowBox[{"CreateIndexSet", "[",
+   RowBox[{"{",
+    RowBox[{
+     RowBox[{"{", RowBox[{FractionBox["1", "2"], ",", "0"}], "}"}],
+     ",",
+     RowBox[{"{", RowBox[{RowBox[{"a", "+", "1"}], ",", "1"}], "}"}],
+     ",",
+     RowBox[{"{", RowBox[{"a", ",", "0"}], "}"}],
+     ",",
+     RowBox[{"{", RowBox[{"a", ",", "2"}], "}"}]
+    }],
+   "}"}],
+  "]"}]}]], "Input",
+ CellID->3001042],
+
+Cell[BoxData[
+ RowBox[{"{",
+  RowBox[{
+   RowBox[{"(", RowBox[{FractionBox["1", "2"], ",", "0"}], ")"}],
+   ",",
+   RowBox[{"(", RowBox[{RowBox[{"1", "+", "a"}], ",", "1"}], ")"}],
+   ",",
+   RowBox[{"(", RowBox[{"a", ",", "0"}], ")"}],
+   ",",
+   RowBox[{"(", RowBox[{"a", ",", "2"}], ")"}]
+  }],
+ "}"}]], "Output",
+ CellID->3001043],
+
+Cell["The constructor preserves the supplied entries:", "ExampleText",
+ CellID->3001044],
+
+Cell[BoxData[
+ RowBox[{"IndexSetElements", "[", "set", "]"}]], "Input",
+ CellID->3001045],
+
+Cell[BoxData[
+ RowBox[{"{",
+  RowBox[{
+   RowBox[{"Index", "[", RowBox[{FractionBox["1", "2"], ",", "0"}], "]"}],
+   ",",
+   RowBox[{"Index", "[", RowBox[{RowBox[{"1", "+", "a"}], ",", "1"}], "]"}],
+   ",",
+   RowBox[{"Index", "[", RowBox[{"a", ",", "0"}], "]"}],
+   ",",
+   RowBox[{"Index", "[", RowBox[{"a", ",", "2"}], "]"}]
+  }],
+ "}"}]], "Output",
+ CellID->3001046],
+
+Cell["Simplification is an explicit operation:", "ExampleText",
+ CellID->3001047],
+
+Cell[BoxData[
+ RowBox[{"SimplifyIndexSet", "[", "set", "]"}]], "Input",
+ CellID->3001048],
+
+Cell[BoxData[
+ RowBox[{"{",
+  RowBox[{
+   RowBox[{"(", RowBox[{FractionBox["1", "2"], ",", "0"}], ")"}],
+   ",",
+   RowBox[{"(", RowBox[{RowBox[{"1", "+", "a"}], ",", "1"}], ")"}],
+   ",",
+   RowBox[{"(", RowBox[{"a", ",", "2"}], ")"}]
+ }],
+ "}"}]], "Output",
+ CellID->3001049]
+
+}, Open]],
+
+Cell[CellGroupData[{
+Cell["More Examples", "ExtendedExamplesSection",
+ CellTags->"ExtendedExamples",
+ CellID->3001050],
+
+Cell[CellGroupData[{
+
+Cell["Possible Issues", "ExampleSection",
+ CellID->3001051],
+
+Cell["Negative integer logarithmic orders are invalid:", "ExampleText",
+ CellID->3001052],
+
+Cell[BoxData[
+ RowBox[{"CreateIndexSet", "[",
+ RowBox[{"{", RowBox[{"{", RowBox[{"a", ",", RowBox[{"-", "1"}]}], "}"}], "}"}],
+ "]"}]], "Input",
+ CellID->3001053]
+}, Open]]
+}, Open]],
+
+Cell[CellGroupData[{
+Cell["Metadata", "MetadataSection",
+ CellID->3001090],
+
+Cell[TextData[{
+ "New in: ",
+ Cell["0.1.0", "HistoryData", CellTags->"New"],
+ " | Modified in: ",
+ Cell[" ", "HistoryData", CellTags->"Modified"],
+ " | Obsolete in: ",
+ Cell[" ", "HistoryData", CellTags->"Obsolete"]
+}], "History",
+ CellID->3001091],
+
+Cell[CellGroupData[{
+Cell["Categorization", "CategorizationSection",
+ CellID->3001092],
+
+Cell["Symbol", "Categorization", CellLabel->"Entity Type", CellID->3001093],
+Cell["ManifoldsWithCorners", "Categorization", CellLabel->"Paclet Name", CellID->3001094],
+Cell["ManifoldsWithCorners`", "Categorization", CellLabel->"Context", CellID->3001095],
+Cell["ManifoldsWithCorners/ref/CreateIndexSet", "Categorization", CellLabel->"URI", CellID->3001096]
+}, Closed]],
+
+Cell[CellGroupData[{
+Cell["Keywords", "KeywordsSection", CellID->3001097],
+Cell["construct index set, polyhomogeneous index, boundary spectrum", "Keywords", CellID->3001098]
+}, Closed]]
+}, Open]]
+
+},
+WindowSize->{760, 820},
+WindowMargins->{{Automatic, 0}, {Automatic, 0}},
+TaggingRules-><|"Paclet" -> "ManifoldsWithCorners"|>,
+CellContext->"Global`",
+StyleDefinitions->FrontEnd`FileName[{"Wolfram"}, "FunctionPageStylesExt.nb",
+ CharacterEncoding -> "UTF-8"]
+]

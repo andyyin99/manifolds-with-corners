@@ -1,0 +1,124 @@
+(* Content-type: application/vnd.wolfram.mathematica *)
+
+Notebook[{
+
+Cell[CellGroupData[{
+Cell["Monomial", "ObjectName",
+ CellID->14000001],
+
+Cell[TextData[{Cell["   ", "ModInfo"], Cell[BoxData[RowBox[{"Monomial", "[", "arr", ",", "definedFaces", ",", "totalFaces", "]"}]], "InlineFormula"], " \[LineSeparator]represents exponent data for a monomial on boundary faces."}], "Usage",
+ CellID->14000002],
+
+Cell["Use CreateMonomial[rules, totalFaces] to construct a monomial from face -> exponent rules.", "Notes",
+ CellID->14000003],
+
+Cell["Undefined faces contain Missing[]; an explicitly stored zero is a defined exponent. Face labels must be distinct and in range.", "Notes",
+ CellID->14000004],
+
+Cell["MonomialQ checks that the object holds a SparseArray and has distinct in-range face labels for a positive total face count. The array dimensions, background, and agreement with the declared faces are assumed.", "Notes",
+ CellID->14000031],
+
+Cell["The sum a + b adds exponents on shared faces and retains the exponents on faces defined by only one monomial. The total face counts must match. Scalar multiplication c a scales each defined exponent and preserves the set of defined faces.", "Notes",
+ CellID->14000032]
+}, Open]],
+
+Cell[CellGroupData[{
+Cell["See Also", "SeeAlsoSection",
+ CellID->14000005],
+
+Cell[TextData[{
+ Cell[BoxData[ButtonBox["IndexFamily", BaseStyle->"Link", ButtonData:>"paclet:ManifoldsWithCorners/ref/IndexFamily"]], "InlineSeeAlsoFunction"],
+ StyleBox[" \[FilledVerySmallSquare] ", "InlineSeparator"],
+ Cell[BoxData[ButtonBox["LiftingMatrix", BaseStyle->"Link", ButtonData:>"paclet:ManifoldsWithCorners/ref/LiftingMatrix"]], "InlineSeeAlsoFunction"]
+}], "SeeAlso",
+ CellID->14000006]
+}, Open]],
+
+Cell[CellGroupData[{
+Cell["Related Guides", "MoreAboutSection",
+ CellID->14000007],
+
+Cell[TextData[
+ ButtonBox["ManifoldsWithCorners", BaseStyle->"Link", ButtonData:>"paclet:ManifoldsWithCorners/guide/ManifoldsWithCorners"]], "MoreAbout",
+ CellID->14000008]
+}, Open]],
+
+Cell[CellGroupData[{
+Cell["Examples Initialization", "ExamplesInitializationSection",
+ CellID->14000009],
+
+Cell[BoxData[RowBox[{"Needs", "[", "\"ManifoldsWithCorners`\"", "]"}]], "ExampleInitialization",
+ CellID->14000010]
+}, Open]],
+
+Cell[CellGroupData[{
+Cell["Basic Examples", "PrimaryExamplesSection",
+ CellID->14000011],
+
+Cell["Construct a monomial with two defined faces:", "ExampleText",
+ CellID->14000012],
+
+Cell[BoxData[
+ RowBox[{
+  RowBox[{"alpha", "=",
+   RowBox[{"CreateMonomial", "[",
+    RowBox[{
+     RowBox[{"{",
+      RowBox[{
+       RowBox[{"1", "\[Rule]", "a"}], ",",
+       RowBox[{"3", "\[Rule]", "0"}]}], "}"}], ",", "3"}], "]"}]}], ";",
+  RowBox[{"{",
+   RowBox[{
+    RowBox[{"MonomialDefinedFaces", "[", "alpha", "]"}], ",",
+    RowBox[{"MonomialValue", "[",
+     RowBox[{"alpha", ",", "1"}], "]"}], ",",
+    RowBox[{"MonomialValue", "[",
+     RowBox[{"alpha", ",", "2"}], "]"}], ",",
+    RowBox[{"MonomialValue", "[",
+     RowBox[{"alpha", ",", "3"}], "]"}]}], "}"}]}]], "Input",
+ CellID->14000013, CellTags->"DocumentationTest"],
+
+Cell[BoxData[RowBox[{"{", "{", "1", ",", "3", "}", ",", "a", ",", "Missing", "[", "]", ",", "0", "}"}]], "Output",
+ CellID->14000014],
+
+Cell["Add two monomials with different defined faces, then scale the first. Inspect the ambient face vectors.", "ExampleText",
+ CellID->14000033],
+
+Cell[BoxData[RowBox[{"With", "[", RowBox[{RowBox[{"{", RowBox[{RowBox[{"a", "=", RowBox[{"CreateMonomial", "[", RowBox[{RowBox[{"{", RowBox[{"1", "\[Rule]", "2"}], "}"}], ",", "2"}], "]"}]}], ",", RowBox[{"b", "=", RowBox[{"CreateMonomial", "[", RowBox[{RowBox[{"{", RowBox[{RowBox[{"1", "\[Rule]", "3"}], ",", RowBox[{"2", "\[Rule]", "4"}]}], "}"}], ",", "2"}], "]"}]}]}], "}"}], ",", RowBox[{RowBox[{"(", RowBox[{RowBox[{"Normal", "[", RowBox[{"MonomialSparseArray", "[", "#1", "]"}], "]"}], "&"}], ")"}], "/@", RowBox[{"{", RowBox[{RowBox[{"a", "+", "b"}], ",", RowBox[{"2", " ", "a"}]}], "}"}]}]}], "]"}]], "Input",
+ CellID->14000034, CellTags->"DocumentationTest"],
+
+Cell[BoxData[RowBox[{"{", RowBox[{RowBox[{"{", RowBox[{"5", ",", "4"}], "}"}], ",", RowBox[{"{", RowBox[{"4", ",", RowBox[{"Missing", "[", "]"}]}], "}"}]}], "}"}]], "Output",
+ CellID->14000035]
+}, Open]],
+
+Cell[CellGroupData[{
+Cell["Metadata", "MetadataSection",
+ CellID->14000015],
+
+Cell[TextData[{"New in: ", Cell["0.1.0", "HistoryData", CellTags->"New"], " | Modified in: ", Cell[" ", "HistoryData", CellTags->"Modified"], " | Obsolete in: ", Cell[" ", "HistoryData", CellTags->"Obsolete"]}], "History",
+ CellID->14000016],
+
+Cell[CellGroupData[{
+Cell["Categorization", "CategorizationSection",
+ CellID->14000017],
+
+Cell["Symbol", "Categorization",
+ CellID->14000018, CellLabel->"Entity Type"],
+
+Cell["ManifoldsWithCorners", "Categorization",
+ CellID->14000019, CellLabel->"Paclet Name"],
+
+Cell["ManifoldsWithCorners`", "Categorization",
+ CellID->14000020, CellLabel->"Context"],
+
+Cell["ManifoldsWithCorners/ref/Monomial", "Categorization",
+ CellID->14000021, CellLabel->"URI"]
+}, Closed]]
+}, Open]]
+
+},
+WindowSize->{760, 820},
+TaggingRules-><|"Paclet" -> "ManifoldsWithCorners"|>,
+CellContext->"Global`",
+StyleDefinitions->FrontEnd`FileName[{"Wolfram"}, "FunctionPageStylesExt.nb", CharacterEncoding -> "UTF-8"]
+]

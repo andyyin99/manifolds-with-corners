@@ -1,0 +1,111 @@
+(* Content-type: application/vnd.wolfram.mathematica *)
+
+Notebook[{
+
+Cell[CellGroupData[{
+Cell["Index", "ObjectName",
+ CellID->5000001],
+
+Cell[TextData[{Cell["   ", "ModInfo"], Cell[BoxData[RowBox[{"Index", "[", "z", ",", "p", "]"}]], "InlineFormula"], " \[LineSeparator]represents a polyhomogeneous index with exponent z and logarithmic order p."}], "Usage",
+ CellID->5000002],
+
+Cell["Integer logarithmic orders must be nonnegative; symbolic orders are accepted formally.", "Notes",
+ CellID->5000003],
+
+Cell["Index is displayed as (z, p). Use the accessors to inspect its components.", "Notes",
+ CellID->5000004],
+
+Cell["IndexQ checks that the expression is Index[z, p] and that p is nonnegative if it is an integer.", "Notes",
+ CellID->5000031],
+
+Cell["The sum i1 + i2 adds exponents and logarithmic orders separately. Scalar multiplication c i scales the exponent and preserves the logarithmic order.", "Notes",
+ CellID->5000032]
+}, Open]],
+
+Cell[CellGroupData[{
+Cell["See Also", "SeeAlsoSection",
+ CellID->5000005],
+
+Cell[TextData[{
+ Cell[BoxData[ButtonBox["IndexQ", BaseStyle->"Link", ButtonData:>"paclet:ManifoldsWithCorners/ref/IndexQ"]], "InlineSeeAlsoFunction"],
+ StyleBox[" \[FilledVerySmallSquare] ", "InlineSeparator"],
+ Cell[BoxData[ButtonBox["IndexSet", BaseStyle->"Link", ButtonData:>"paclet:ManifoldsWithCorners/ref/IndexSet"]], "InlineSeeAlsoFunction"],
+ StyleBox[" \[FilledVerySmallSquare] ", "InlineSeparator"],
+ Cell[BoxData[ButtonBox["IndexExponent", BaseStyle->"Link", ButtonData:>"paclet:ManifoldsWithCorners/ref/IndexExponent"]], "InlineSeeAlsoFunction"],
+ StyleBox[" \[FilledVerySmallSquare] ", "InlineSeparator"],
+ Cell[BoxData[ButtonBox["IndexLogarithmicOrder", BaseStyle->"Link", ButtonData:>"paclet:ManifoldsWithCorners/ref/IndexLogarithmicOrder"]], "InlineSeeAlsoFunction"]
+}], "SeeAlso",
+ CellID->5000006]
+}, Open]],
+
+Cell[CellGroupData[{
+Cell["Related Guides", "MoreAboutSection",
+ CellID->5000007],
+
+Cell[TextData[
+ ButtonBox["ManifoldsWithCorners", BaseStyle->"Link", ButtonData:>"paclet:ManifoldsWithCorners/guide/ManifoldsWithCorners"]], "MoreAbout",
+ CellID->5000008]
+}, Open]],
+
+Cell[CellGroupData[{
+Cell["Examples Initialization", "ExamplesInitializationSection",
+ CellID->5000009],
+
+Cell[BoxData[RowBox[{"Needs", "[", "\"ManifoldsWithCorners`\"", "]"}]], "ExampleInitialization",
+ CellID->5000010]
+}, Open]],
+
+Cell[CellGroupData[{
+Cell["Basic Examples", "PrimaryExamplesSection",
+ CellID->5000011],
+
+Cell["Inspect the exponent and logarithmic order:", "ExampleText",
+ CellID->5000012],
+
+Cell[BoxData[RowBox[{"{", "IndexExponent", "[", "Index", "[", "a", ",", "2", "]", "]", ",", "IndexLogarithmicOrder", "[", "Index", "[", "a", ",", "2", "]", "]", "}"}]], "Input",
+ CellID->5000013, CellTags->"DocumentationTest"],
+
+Cell[BoxData[RowBox[{"{", "a", ",", "2", "}"}]], "Output",
+ CellID->5000014],
+
+Cell["Add two indices and scale an index. Use ordinary pairs to display the resulting exponents and logarithmic orders.", "ExampleText",
+ CellID->5000033],
+
+Cell[BoxData[RowBox[{"List", "@@@", RowBox[{"{", RowBox[{RowBox[{RowBox[{"Index", "[", RowBox[{"2", ",", "1"}], "]"}], "+", RowBox[{"Index", "[", RowBox[{"3", ",", "2"}], "]"}]}], ",", RowBox[{"2", " ", RowBox[{"Index", "[", RowBox[{"3", ",", "2"}], "]"}]}]}], "}"}]}]], "Input",
+ CellID->5000034, CellTags->"DocumentationTest"],
+
+Cell[BoxData[RowBox[{"{", RowBox[{RowBox[{"{", RowBox[{"5", ",", "3"}], "}"}], ",", RowBox[{"{", RowBox[{"6", ",", "2"}], "}"}]}], "}"}]], "Output",
+ CellID->5000035]
+}, Open]],
+
+Cell[CellGroupData[{
+Cell["Metadata", "MetadataSection",
+ CellID->5000015],
+
+Cell[TextData[{"New in: ", Cell["0.1.0", "HistoryData", CellTags->"New"], " | Modified in: ", Cell[" ", "HistoryData", CellTags->"Modified"], " | Obsolete in: ", Cell[" ", "HistoryData", CellTags->"Obsolete"]}], "History",
+ CellID->5000016],
+
+Cell[CellGroupData[{
+Cell["Categorization", "CategorizationSection",
+ CellID->5000017],
+
+Cell["Symbol", "Categorization",
+ CellID->5000018, CellLabel->"Entity Type"],
+
+Cell["ManifoldsWithCorners", "Categorization",
+ CellID->5000019, CellLabel->"Paclet Name"],
+
+Cell["ManifoldsWithCorners`", "Categorization",
+ CellID->5000020, CellLabel->"Context"],
+
+Cell["ManifoldsWithCorners/ref/Index", "Categorization",
+ CellID->5000021, CellLabel->"URI"]
+}, Closed]]
+}, Open]]
+
+},
+WindowSize->{760, 820},
+TaggingRules-><|"Paclet" -> "ManifoldsWithCorners"|>,
+CellContext->"Global`",
+StyleDefinitions->FrontEnd`FileName[{"Wolfram"}, "FunctionPageStylesExt.nb", CharacterEncoding -> "UTF-8"]
+]

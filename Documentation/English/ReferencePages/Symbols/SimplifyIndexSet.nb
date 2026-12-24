@@ -1,0 +1,109 @@
+(* Content-type: application/vnd.wolfram.mathematica *)
+
+Notebook[{
+
+Cell[CellGroupData[{
+Cell["SimplifyIndexSet", "ObjectName",
+ CellID->11000001],
+
+Cell[TextData[{Cell["   ", "ModInfo"], Cell[BoxData[RowBox[{"SimplifyIndexSet", "[", "set", "]"}]], "InlineFormula"], " \[LineSeparator]retains the largest logarithmic order for each distinct exponent."}], "Usage",
+ CellID->11000002],
+
+Cell["Exponents are grouped by structural equality, in their first-occurrence order. Algebraically equivalent exponent expressions are not automatically simplified.", "Notes",
+ CellID->11000003],
+
+Cell["Construction and extraction preserve duplicates; call SimplifyIndexSet explicitly to merge them.", "Notes",
+ CellID->11000004]
+}, Open]],
+
+Cell[CellGroupData[{
+Cell["See Also", "SeeAlsoSection",
+ CellID->11000005],
+
+Cell[TextData[{
+ Cell[BoxData[ButtonBox["IndexSet", BaseStyle->"Link", ButtonData:>"paclet:ManifoldsWithCorners/ref/IndexSet"]], "InlineSeeAlsoFunction"],
+ StyleBox[" \[FilledVerySmallSquare] ", "InlineSeparator"],
+ Cell[BoxData[ButtonBox["CreateIndexSet", BaseStyle->"Link", ButtonData:>"paclet:ManifoldsWithCorners/ref/CreateIndexSet"]], "InlineSeeAlsoFunction"],
+ StyleBox[" \[FilledVerySmallSquare] ", "InlineSeparator"],
+ Cell[BoxData[ButtonBox["IndexSetElements", BaseStyle->"Link", ButtonData:>"paclet:ManifoldsWithCorners/ref/IndexSetElements"]], "InlineSeeAlsoFunction"],
+ StyleBox[" \[FilledVerySmallSquare] ", "InlineSeparator"],
+ Cell[BoxData[ButtonBox["ExtendedUnion", BaseStyle->"Link", ButtonData:>"paclet:ManifoldsWithCorners/ref/ExtendedUnion"]], "InlineSeeAlsoFunction"]
+}], "SeeAlso",
+ CellID->11000006]
+}, Open]],
+
+Cell[CellGroupData[{
+Cell["Related Guides", "MoreAboutSection",
+ CellID->11000007],
+
+Cell[TextData[
+ ButtonBox["ManifoldsWithCorners", BaseStyle->"Link", ButtonData:>"paclet:ManifoldsWithCorners/guide/ManifoldsWithCorners"]], "MoreAbout",
+ CellID->11000008]
+}, Open]],
+
+Cell[CellGroupData[{
+Cell["Examples Initialization", "ExamplesInitializationSection",
+ CellID->11000009],
+
+Cell[BoxData[RowBox[{"Needs", "[", "\"ManifoldsWithCorners`\"", "]"}]], "ExampleInitialization",
+ CellID->11000010]
+}, Open]],
+
+Cell[CellGroupData[{
+Cell["Basic Examples", "PrimaryExamplesSection",
+ CellID->11000011],
+
+Cell["Keep the largest order for a while preserving the exponent order:", "ExampleText",
+ CellID->11000012],
+
+Cell[BoxData[
+ RowBox[{"List", "@@@",
+  RowBox[{"IndexSetElements", "[",
+   RowBox[{"SimplifyIndexSet", "[",
+    RowBox[{"CreateIndexSet", "[",
+     RowBox[{"{",
+      RowBox[{
+       RowBox[{"{",
+        RowBox[{"a", ",", "0"}], "}"}], ",",
+       RowBox[{"{",
+        RowBox[{"b", ",", "1"}], "}"}], ",",
+       RowBox[{"{",
+        RowBox[{"a", ",", "2"}], "}"}]}], "}"}], "]"}], "]"}],
+   "]"}]}]], "Input",
+ CellID->11000013, CellTags->"DocumentationTest"],
+
+Cell[BoxData[RowBox[{"{", "{", "a", ",", "2", "}", ",", "{", "b", ",", "1", "}", "}"}]], "Output",
+ CellID->11000014]
+}, Open]],
+
+Cell[CellGroupData[{
+Cell["Metadata", "MetadataSection",
+ CellID->11000015],
+
+Cell[TextData[{"New in: ", Cell["0.1.0", "HistoryData", CellTags->"New"], " | Modified in: ", Cell[" ", "HistoryData", CellTags->"Modified"], " | Obsolete in: ", Cell[" ", "HistoryData", CellTags->"Obsolete"]}], "History",
+ CellID->11000016],
+
+Cell[CellGroupData[{
+Cell["Categorization", "CategorizationSection",
+ CellID->11000017],
+
+Cell["Symbol", "Categorization",
+ CellID->11000018, CellLabel->"Entity Type"],
+
+Cell["ManifoldsWithCorners", "Categorization",
+ CellID->11000019, CellLabel->"Paclet Name"],
+
+Cell["ManifoldsWithCorners`", "Categorization",
+ CellID->11000020, CellLabel->"Context"],
+
+Cell["ManifoldsWithCorners/ref/SimplifyIndexSet", "Categorization",
+ CellID->11000021, CellLabel->"URI"]
+}, Closed]]
+}, Open]]
+
+},
+WindowSize->{760, 820},
+TaggingRules-><|"Paclet" -> "ManifoldsWithCorners"|>,
+CellContext->"Global`",
+StyleDefinitions->FrontEnd`FileName[{"Wolfram"}, "FunctionPageStylesExt.nb", CharacterEncoding -> "UTF-8"]
+]

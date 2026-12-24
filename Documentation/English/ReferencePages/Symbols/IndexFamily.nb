@@ -1,0 +1,130 @@
+(* Content-type: application/vnd.wolfram.mathematica *)
+
+Notebook[{
+
+Cell[CellGroupData[{
+Cell["IndexFamily", "ObjectName",
+ CellID->13000001],
+
+Cell[TextData[{Cell["   ", "ModInfo"], Cell[BoxData[RowBox[{"IndexFamily", "[", "arr", ",", "definedFaces", ",", "totalFaces", "]"}]], "InlineFormula"], " \[LineSeparator]represents IndexSet data assigned to boundary faces."}], "Usage",
+ CellID->13000002],
+
+Cell["arr is an ambient sparse array with Missing[] at undefined faces. definedFaces contains distinct integer labels from 1 through totalFaces.", "Notes",
+ CellID->13000003],
+
+Cell["Use CreateIndexFamily for validated construction. An empty IndexSet on a defined face differs from an undefined face.", "Notes",
+ CellID->13000004],
+
+Cell["Face collections have set semantics; accessors return sorted labels.", "Notes",
+ CellID->13000005],
+
+Cell["IndexFamilyQ checks that the object holds a SparseArray, has distinct in-range face labels for a positive total face count, and has a valid IndexSet at each declared face. The array dimensions, background, and contents outside the declared faces are assumed.", "Notes",
+ CellID->13000031],
+
+Cell["Adding two families with the same total face count adds their index sets facewise. At a face defined by only one family, the other contributes the identity set IndexSet[{Index[0, 0]}]. Adding an Index shifts each defined face. Adding a Monomial with matching face data shifts each face by its monomial exponent. Scalar multiplication scales the exponents on each defined face and preserves logarithmic orders of the retained indices.", "Notes",
+ CellID->13000032]
+}, Open]],
+
+Cell[CellGroupData[{
+Cell["See Also", "SeeAlsoSection",
+ CellID->13000006],
+
+Cell[TextData[{
+ Cell[BoxData[ButtonBox["IndexSet", BaseStyle->"Link", ButtonData:>"paclet:ManifoldsWithCorners/ref/IndexSet"]], "InlineSeeAlsoFunction"],
+ StyleBox[" \[FilledVerySmallSquare] ", "InlineSeparator"],
+ Cell[BoxData[ButtonBox["Monomial", BaseStyle->"Link", ButtonData:>"paclet:ManifoldsWithCorners/ref/Monomial"]], "InlineSeeAlsoFunction"],
+ StyleBox[" \[FilledVerySmallSquare] ", "InlineSeparator"],
+ Cell[BoxData[ButtonBox["Pullback", BaseStyle->"Link", ButtonData:>"paclet:ManifoldsWithCorners/ref/Pullback"]], "InlineSeeAlsoFunction"],
+ StyleBox[" \[FilledVerySmallSquare] ", "InlineSeparator"],
+ Cell[BoxData[ButtonBox["Pushforward", BaseStyle->"Link", ButtonData:>"paclet:ManifoldsWithCorners/ref/Pushforward"]], "InlineSeeAlsoFunction"]
+}], "SeeAlso",
+ CellID->13000007]
+}, Open]],
+
+Cell[CellGroupData[{
+Cell["Related Guides", "MoreAboutSection",
+ CellID->13000008],
+
+Cell[TextData[
+ ButtonBox["ManifoldsWithCorners", BaseStyle->"Link", ButtonData:>"paclet:ManifoldsWithCorners/guide/ManifoldsWithCorners"]], "MoreAbout",
+ CellID->13000009]
+}, Open]],
+
+Cell[CellGroupData[{
+Cell["Examples Initialization", "ExamplesInitializationSection",
+ CellID->13000010],
+
+Cell[BoxData[RowBox[{"Needs", "[", "\"ManifoldsWithCorners`\"", "]"}]], "ExampleInitialization",
+ CellID->13000011]
+}, Open]],
+
+Cell[CellGroupData[{
+Cell["Basic Examples", "PrimaryExamplesSection",
+ CellID->13000012],
+
+Cell["Construct a family with data on face 1 and an undefined face 2:", "ExampleText",
+ CellID->13000013],
+
+Cell[BoxData[
+ RowBox[{
+  RowBox[{"fam", "=",
+   RowBox[{"CreateIndexFamily", "[",
+    RowBox[{"2", ",",
+     RowBox[{"{", "1", "}"}], ",",
+     RowBox[{"{",
+      RowBox[{"CreateIndexSet", "[",
+       RowBox[{"{",
+        RowBox[{"{",
+         RowBox[{"a", ",", "0"}], "}"}], "}"}], "]"}], "}"}]}], "]"}]}], ";",
+  RowBox[{"{",
+   RowBox[{
+    RowBox[{"IndexFamilyQ", "[", "fam", "]"}], ",",
+    RowBox[{"IndexFamilyDefinedFaces", "[", "fam", "]"}], ",",
+    RowBox[{"IndexFamilyValue", "[",
+     RowBox[{"fam", ",", "2"}], "]"}]}], "}"}]}]], "Input",
+ CellID->13000014, CellTags->"DocumentationTest"],
+
+Cell[BoxData[RowBox[{"{", "True", ",", "{", "1", "}", ",", "Missing", "[", "]", "}"}]], "Output",
+ CellID->13000015],
+
+Cell["Shift a family by an index and by a monomial, then scale it. Inspect the resulting pairs at face 1.", "ExampleText",
+ CellID->13000033],
+
+Cell[BoxData[RowBox[{"With", "[", RowBox[{RowBox[{"{", RowBox[{RowBox[{"fam", "=", RowBox[{"CreateIndexFamily", "[", RowBox[{"2", ",", RowBox[{"{", "1", "}"}], ",", RowBox[{"{", RowBox[{"CreateIndexSet", "[", RowBox[{"{", RowBox[{"{", RowBox[{"3", ",", "1"}], "}"}], "}"}], "]"}], "}"}]}], "]"}]}], ",", RowBox[{"shift", "=", RowBox[{"CreateMonomial", "[", RowBox[{RowBox[{"{", RowBox[{"1", "\[Rule]", "2"}], "}"}], ",", "2"}], "]"}]}]}], "}"}], ",", RowBox[{RowBox[{"(", RowBox[{RowBox[{"List", "@@@", RowBox[{"IndexSetElements", "[", RowBox[{"IndexFamilyValue", "[", RowBox[{"#1", ",", "1"}], "]"}], "]"}]}], "&"}], ")"}], "/@", RowBox[{"{", RowBox[{RowBox[{"fam", "+", RowBox[{"Index", "[", RowBox[{"2", ",", "1"}], "]"}]}], ",", RowBox[{"fam", "+", "shift"}], ",", RowBox[{"2", " ", "fam"}]}], "}"}]}]}], "]"}]], "Input",
+ CellID->13000034, CellTags->"DocumentationTest"],
+
+Cell[BoxData[RowBox[{"{", RowBox[{RowBox[{"{", RowBox[{"{", RowBox[{"5", ",", "2"}], "}"}], "}"}], ",", RowBox[{"{", RowBox[{"{", RowBox[{"5", ",", "1"}], "}"}], "}"}], ",", RowBox[{"{", RowBox[{"{", RowBox[{"6", ",", "1"}], "}"}], "}"}]}], "}"}]], "Output",
+ CellID->13000035]
+}, Open]],
+
+Cell[CellGroupData[{
+Cell["Metadata", "MetadataSection",
+ CellID->13000016],
+
+Cell[TextData[{"New in: ", Cell["0.1.0", "HistoryData", CellTags->"New"], " | Modified in: ", Cell[" ", "HistoryData", CellTags->"Modified"], " | Obsolete in: ", Cell[" ", "HistoryData", CellTags->"Obsolete"]}], "History",
+ CellID->13000017],
+
+Cell[CellGroupData[{
+Cell["Categorization", "CategorizationSection",
+ CellID->13000018],
+
+Cell["Symbol", "Categorization",
+ CellID->13000019, CellLabel->"Entity Type"],
+
+Cell["ManifoldsWithCorners", "Categorization",
+ CellID->13000020, CellLabel->"Paclet Name"],
+
+Cell["ManifoldsWithCorners`", "Categorization",
+ CellID->13000021, CellLabel->"Context"],
+
+Cell["ManifoldsWithCorners/ref/IndexFamily", "Categorization",
+ CellID->13000022, CellLabel->"URI"]
+}, Closed]]
+}, Open]]
+
+},
+WindowSize->{760, 820},
+TaggingRules-><|"Paclet" -> "ManifoldsWithCorners"|>,
+CellContext->"Global`",
+StyleDefinitions->FrontEnd`FileName[{"Wolfram"}, "FunctionPageStylesExt.nb", CharacterEncoding -> "UTF-8"]
+]

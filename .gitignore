@@ -1,0 +1,12 @@
+.DS_Store
+*.mx
+*.nbp
+*.bak
+*.wl~
+*.wls~
+*.m~
+# Build/ and build/ are the same directory on case-insensitive filesystems.
+/[Bb]uild/*
+!/Build/BuildPaclet.wls
+dist/
+*.paclet
